@@ -6,7 +6,7 @@
 
 use std::path::PathBuf;
 
-use iced::Task;
+use crate::task::Task;
 
 use super::{
     App, Labelled, Message, Notice, TextFor, Wanted, document_by_id, open_externally, tilde,
@@ -367,7 +367,7 @@ impl App {
             Target::Field(_) => return Task::none(),
         };
         self.notice = Notice::Info(format!("copied {address}"));
-        iced::clipboard::write(address)
+        crate::task::copy(address)
     }
 
     /// Opens the document in view again in a new tab beside it, at a spot
@@ -434,7 +434,7 @@ pub(super) fn text_within(lines: &[TextLine], area: Rect) -> String {
 
 #[cfg(test)]
 mod tests {
-    use iced::futures::executor::block_on;
+    use futures::executor::block_on;
 
     use super::*;
     use crate::app::mode::Mode;

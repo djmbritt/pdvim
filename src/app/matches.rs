@@ -2,7 +2,7 @@
 //! with its page and its line, to go to by moving through the list,
 //! narrowing it by typing, or clicking.
 
-use iced::Task;
+use crate::task::Task;
 
 use super::{App, Message, Notice, TextFor, current_document, jump_to};
 use crate::backend::TextLine;
@@ -193,12 +193,12 @@ mod tests {
 
 #[cfg(test)]
 mod app_tests {
-    use iced::futures::executor::block_on;
+    use futures::executor::block_on;
 
     use crate::app::pointer::{Click, Pointer};
     use crate::app::testing::{on_screen, read, selected, showing};
     use crate::app::{Action, App, Message, Search, move_view};
-    use iced::Task;
+    use crate::task::Task;
 
     /// Searches the document in view at once, as `/` does once the
     /// backend answers.

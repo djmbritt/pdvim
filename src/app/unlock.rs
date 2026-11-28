@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use iced::Task;
+use crate::task::Task;
 
 use super::{App, Message, Notice, Pending, Prompt, Tab, tilde};
 use crate::backend;

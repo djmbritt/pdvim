@@ -4,7 +4,7 @@
 
 use std::path::PathBuf;
 
-use iced::Task;
+use crate::task::Task;
 
 use super::{App, Message, Notice, Tab, info, tilde};
 use crate::backend;

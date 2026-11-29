@@ -1,0 +1,16 @@
+[package]
+name = "pdflibs"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+mupdf = { version = "0.8.0", default-features = false, features = ["base14-fonts"] }
+zpdf = "=0.23.0"
+hayro = "=0.9.0"
+pdf_oxide = { version = "=0.3.78", default-features = false, features = ["rendering"] }
+libloading = "0.8"
+regex = "1"
+poppler = { package = "poppler-rs", version = "0.26" }
+cairo = { package = "cairo-rs", version = "0.22", features = ["png"] }
+[profile.release]
+debug = false
+[workspace]

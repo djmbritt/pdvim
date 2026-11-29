@@ -35,6 +35,7 @@ git worktree add ../pdvim-experiments experiments
 | 007 | [GPUI against iced and Rune](007-gpui-against-iced-and-rune.md) | Does pdvim perform better or worse on GPUI, and how does it compare with Rune? |
 | 008 | [Rewriting MuPDF in Rust](008-rust-mupdf.md) (to do) | Can what pdvim uses of MuPDF be rewritten in Rust? |
 | 009 | [PDF libraries in Rust, C and C++](009-pdf-libraries.md) | Is there a library pdvim should use instead of MuPDF, or beside it? |
+| 010 | [iced, Rune and GPUI on an RTX 4090](010-on-a-4090.md) | What do the three toolkits do on a discrete NVIDIA card, and does their order hold? |
 
 ## Measuring again
 

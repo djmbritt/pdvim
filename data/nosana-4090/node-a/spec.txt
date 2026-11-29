@@ -1,0 +1,6 @@
+cpu: Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz
+threads in container: 8  host: 8  quota: max 100000  max MHz: 4200.0000  virt: 
+governor: powersave
+ram: 30 GiB  kernel: 6.17.0-41-generic
+gpu: NVIDIA GeForce RTX 4090, 595.71.05, 95.02.3C.40.B7, 450.00 W, 3105 MHz, 3, 16, 24564 MiB
+

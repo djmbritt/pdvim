@@ -1,0 +1,220 @@
+   Compiling serde v1.0.229
+   Compiling alloca v0.4.0
+   Compiling ciborium-io v0.2.2
+   Compiling either v1.19.0
+   Compiling plotters-backend v0.3.7
+   Compiling regex-syntax v0.8.12
+   Compiling anstyle v1.0.14
+   Compiling clap_lex v1.1.2
+   Compiling ciborium-ll v0.2.2
+   Compiling plotters-svg v0.3.7
+   Compiling itertools v0.13.0
+   Compiling clap_builder v4.6.7
+   Compiling cast v0.3.0
+   Compiling page_size v0.6.0
+   Compiling plotters v0.3.7
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling rune-core v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling zvariant_utils v4.2.0
+   Compiling enumflags2 v0.7.12
+   Compiling zcheapstr v1.4.0
+   Compiling ciborium v0.2.2
+   Compiling regex-automata v0.4.19
+   Compiling rune-image v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling zvariant v5.15.1
+   Compiling rune-gpu v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling zbus_names v4.3.5
+   Compiling rune-text v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling zbus v5.19.0
+   Compiling rune-media v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling rune-spell v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling regex v1.13.2
+   Compiling clap v4.6.9
+   Compiling criterion-plot v0.8.2
+   Compiling tinytemplate v1.2.1
+   Compiling criterion v0.8.2
+   Compiling rune-edit v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling rune v0.0.1 (https://github.com/anomalyco/rune?rev=7e3d2662b4b2ded3d350cbb6cb46db79d2fc2dd3#7e3d2662)
+   Compiling pdvim v0.2.27 (/root/rune)
+    Finished `bench` profile [optimized] target(s) in 2m 03s
+     Running benches/hot_paths.rs (target/release/build/pdvim/dc2c91112149dc66/out/hot_paths-dc2c91112149dc66)
+Gnuplot not found, using plotters backend
+timing a page of 64 lines
+Benchmarking page/record
+Benchmarking page/record: Warming up for 3.0000 s
+Benchmarking page/record: Collecting 100 samples in estimated 7.7840 s (10k iterations)
+Benchmarking page/record: Analyzing
+page/record             time:   [767.97 µs 770.12 µs 772.18 µs]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) low severe
+Benchmarking page/render/1
+Benchmarking page/render/1: Warming up for 3.0000 s
+Benchmarking page/render/1: Collecting 100 samples in estimated 5.0301 s (2500 iterations)
+Benchmarking page/render/1: Analyzing
+page/render/1           time:   [1.9922 ms 1.9983 ms 2.0041 ms]
+Found 6 outliers among 100 measurements (6.00%)
+  6 (6.00%) low mild
+Benchmarking page/render recoloured/1
+Benchmarking page/render recoloured/1: Warming up for 3.0000 s
+Benchmarking page/render recoloured/1: Collecting 100 samples in estimated 5.0133 s (2200 iterations)
+Benchmarking page/render recoloured/1: Analyzing
+page/render recoloured/1
+                        time:   [2.2609 ms 2.2665 ms 2.2720 ms]
+Found 6 outliers among 100 measurements (6.00%)
+  5 (5.00%) low mild
+  1 (1.00%) high mild
+Benchmarking page/render/2.5
+Benchmarking page/render/2.5: Warming up for 3.0000 s
+Benchmarking page/render/2.5: Collecting 100 samples in estimated 5.4594 s (900 iterations)
+Benchmarking page/render/2.5: Analyzing
+page/render/2.5         time:   [6.0030 ms 6.0129 ms 6.0229 ms]
+Found 1 outliers among 100 measurements (1.00%)
+  1 (1.00%) high mild
+Benchmarking page/render recoloured/2.5
+Benchmarking page/render recoloured/2.5: Warming up for 3.0000 s
+Benchmarking page/render recoloured/2.5: Collecting 100 samples in estimated 5.3039 s (700 iterations)
+Benchmarking page/render recoloured/2.5: Analyzing
+page/render recoloured/2.5
+                        time:   [7.5617 ms 7.5749 ms 7.5885 ms]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) low mild
+  1 (1.00%) high severe
+Benchmarking page/read text
+Benchmarking page/read text: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 7.3s, enable flat sampling, or reduce sample count to 50.
+Benchmarking page/read text: Collecting 100 samples in estimated 7.3454 s (5050 iterations)
+Benchmarking page/read text: Analyzing
+page/read text          time:   [1.4500 ms 1.4572 ms 1.4638 ms]
+Found 7 outliers among 100 measurements (7.00%)
+  3 (3.00%) low mild
+  4 (4.00%) high mild
+
+Benchmarking text/search/e
+Benchmarking text/search/e: Warming up for 3.0000 s
+Benchmarking text/search/e: Collecting 100 samples in estimated 5.9241 s (30k iterations)
+Benchmarking text/search/e: Analyzing
+text/search/e           time:   [194.34 µs 195.61 µs 196.78 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) low mild
+  1 (1.00%) high mild
+Benchmarking text/search/the
+Benchmarking text/search/the: Warming up for 3.0000 s
+Benchmarking text/search/the: Collecting 100 samples in estimated 5.3550 s (30k iterations)
+Benchmarking text/search/the: Analyzing
+text/search/the         time:   [175.04 µs 176.05 µs 177.08 µs]
+Found 8 outliers among 100 measurements (8.00%)
+  2 (2.00%) low severe
+  2 (2.00%) low mild
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+Benchmarking text/search/a sentence ending
+Benchmarking text/search/a sentence ending: Warming up for 3.0000 s
+Benchmarking text/search/a sentence ending: Collecting 100 samples in estimated 5.2359 s (30k iterations)
+Benchmarking text/search/a sentence ending: Analyzing
+text/search/a sentence ending
+                        time:   [171.71 µs 172.82 µs 173.92 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  1 (1.00%) low severe
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+Benchmarking text/flash/t
+Benchmarking text/flash/t: Warming up for 3.0000 s
+Benchmarking text/flash/t: Collecting 100 samples in estimated 5.1142 s (25k iterations)
+Benchmarking text/flash/t: Analyzing
+text/flash/t            time:   [201.76 µs 203.41 µs 204.97 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  3 (3.00%) low severe
+  2 (2.00%) low mild
+  1 (1.00%) high severe
+Benchmarking text/flash/the
+Benchmarking text/flash/the: Warming up for 3.0000 s
+Benchmarking text/flash/the: Collecting 100 samples in estimated 5.7489 s (10k iterations)
+Benchmarking text/flash/the: Analyzing
+text/flash/the          time:   [567.87 µs 571.31 µs 574.62 µs]
+Found 9 outliers among 100 measurements (9.00%)
+  3 (3.00%) low severe
+  3 (3.00%) low mild
+  3 (3.00%) high mild
+Benchmarking text/flash/the cu
+Benchmarking text/flash/the cu: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 5.4s, enable flat sampling, or reduce sample count to 60.
+Benchmarking text/flash/the cu: Collecting 100 samples in estimated 5.4017 s (5050 iterations)
+Benchmarking text/flash/the cu: Analyzing
+text/flash/the cu       time:   [1.0641 ms 1.0738 ms 1.0831 ms]
+Found 11 outliers among 100 measurements (11.00%)
+  2 (2.00%) low severe
+  4 (4.00%) low mild
+  2 (2.00%) high mild
+  3 (3.00%) high severe
+Benchmarking text/sentences
+Benchmarking text/sentences: Warming up for 3.0000 s
+Benchmarking text/sentences: Collecting 100 samples in estimated 5.1061 s (162k iterations)
+Benchmarking text/sentences: Analyzing
+text/sentences          time:   [31.533 µs 31.613 µs 31.697 µs]
+Found 10 outliers among 100 measurements (10.00%)
+  1 (1.00%) low severe
+  1 (1.00%) low mild
+  7 (7.00%) high mild
+  1 (1.00%) high severe
+Benchmarking text/paragraphs
+Benchmarking text/paragraphs: Warming up for 3.0000 s
+Benchmarking text/paragraphs: Collecting 100 samples in estimated 5.0382 s (419k iterations)
+Benchmarking text/paragraphs: Analyzing
+text/paragraphs         time:   [11.996 µs 12.022 µs 12.048 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  1 (1.00%) low severe
+  3 (3.00%) low mild
+  1 (1.00%) high severe
+
+Benchmarking config defaults
+Benchmarking config defaults: Warming up for 3.0000 s
+Benchmarking config defaults: Collecting 100 samples in estimated 6.4037 s (15k iterations)
+Benchmarking config defaults: Analyzing
+config defaults         time:   [423.41 µs 424.95 µs 426.35 µs]
+Found 3 outliers among 100 measurements (3.00%)
+  1 (1.00%) low severe
+  1 (1.00%) low mild
+  1 (1.00%) high mild
+
+Benchmarking layout/lay out/100
+Benchmarking layout/lay out/100: Warming up for 3.0000 s
+Benchmarking layout/lay out/100: Collecting 100 samples in estimated 5.0126 s (1.9M iterations)
+Benchmarking layout/lay out/100: Analyzing
+layout/lay out/100      time:   [2.5844 µs 2.5973 µs 2.6102 µs]
+Found 8 outliers among 100 measurements (8.00%)
+  2 (2.00%) low severe
+  4 (4.00%) low mild
+  2 (2.00%) high mild
+Benchmarking layout/pages in view/100
+Benchmarking layout/pages in view/100: Warming up for 3.0000 s
+Benchmarking layout/pages in view/100: Collecting 100 samples in estimated 5.0008 s (3.2M iterations)
+Benchmarking layout/pages in view/100: Analyzing
+layout/pages in view/100
+                        time:   [1.5362 µs 1.5398 µs 1.5432 µs]
+Found 9 outliers among 100 measurements (9.00%)
+  7 (7.00%) low mild
+  2 (2.00%) high mild
+Benchmarking layout/lay out/10000
+Benchmarking layout/lay out/10000: Warming up for 3.0000 s
+Benchmarking layout/lay out/10000: Collecting 100 samples in estimated 5.3372 s (45k iterations)
+Benchmarking layout/lay out/10000: Analyzing
+layout/lay out/10000    time:   [116.90 µs 117.12 µs 117.33 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  1 (1.00%) low severe
+  1 (1.00%) low mild
+  4 (4.00%) high mild
+Benchmarking layout/pages in view/10000
+Benchmarking layout/pages in view/10000: Warming up for 3.0000 s
+Benchmarking layout/pages in view/10000: Collecting 100 samples in estimated 5.0002 s (1.7M iterations)
+Benchmarking layout/pages in view/10000: Analyzing
+layout/pages in view/10000
+                        time:   [2.9379 µs 2.9429 µs 2.9478 µs]
+Found 11 outliers among 100 measurements (11.00%)
+  1 (1.00%) low severe
+  4 (4.00%) low mild
+  4 (4.00%) high mild
+  2 (2.00%) high severe
+

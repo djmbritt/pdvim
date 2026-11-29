@@ -1,0 +1,255 @@
+   Compiling libc v0.2.189
+   Compiling rand v0.9.5
+   Compiling gpui_collections v0.2.2
+   Compiling gimli v0.34.0
+   Compiling gpui v0.2.2
+   Compiling object v0.40.0
+   Compiling rustc-demangle v0.1.28
+   Compiling ciborium-io v0.2.2
+   Compiling plotters-backend v0.3.7
+   Compiling anstyle v1.0.14
+   Compiling clap_lex v1.1.2
+   Compiling plotters-svg v0.3.7
+   Compiling clap_builder v4.6.7
+   Compiling ciborium-ll v0.2.2
+   Compiling ashpd v0.12.3
+   Compiling itertools v0.13.0
+   Compiling cast v0.3.0
+   Compiling ciborium v0.2.2
+   Compiling jobserver v0.1.35
+   Compiling getrandom v0.4.3
+   Compiling clang-sys v1.9.1
+   Compiling cc v1.11.3
+   Compiling const-random-macro v0.1.18
+   Compiling const-random v0.1.20
+   Compiling ahash v0.8.13
+   Compiling addr2line v0.27.1
+   Compiling zed-xim v0.4.0-zed
+   Compiling clap v4.6.9
+   Compiling bindgen v0.72.1
+   Compiling criterion-plot v0.8.2
+   Compiling plotters v0.3.7
+   Compiling wayland-backend v0.3.17
+   Compiling ring v0.17.14
+   Compiling wayland-client v0.31.15
+   Compiling libz-sys v1.1.31
+   Compiling freetype-sys v0.20.1
+   Compiling libgit2-sys v0.18.8+1.9.7
+   Compiling wayland-protocols v0.32.13
+   Compiling psm v0.1.32
+   Compiling stacker v0.1.25
+   Compiling libsqlite3-sys v0.40.0
+   Compiling mupdf-sys v0.8.0
+   Compiling wayland-protocols v0.31.2
+   Compiling zed-font-kit v0.14.1-zed
+   Compiling wayland-protocols-wlr v0.3.12
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.46
+   Compiling wl-clipboard-rs v0.9.5
+   Compiling wayland-protocols-plasma v0.2.0
+   Compiling tokio-rustls v0.26.6
+   Compiling ashpd v0.11.1
+   Compiling hyper-rustls v0.27.10
+   Compiling zed-reqwest v0.12.15-zed
+   Compiling stacksafe v0.1.4
+   Compiling wayland-cursor v0.31.14
+   Compiling calloop-wayland-source v0.3.0
+   Compiling oo7 v0.5.0
+   Compiling backtrace v0.3.77
+   Compiling font-kit v0.14.3
+   Compiling alloca v0.4.0
+   Compiling arboard v3.7.0
+   Compiling tinytemplate v1.2.1
+   Compiling page_size v0.6.0
+   Compiling oorandom v11.1.5
+   Compiling anes v0.1.6
+   Compiling criterion v0.8.2
+   Compiling git2 v0.20.4
+   Compiling gpui_util v0.2.2
+   Compiling gpui_http_client v0.2.2
+   Compiling rusqlite v0.43.0
+   Compiling mupdf v0.8.0
+   Compiling pdvim v0.2.27 (/root/gpui)
+    Finished `bench` profile [optimized] target(s) in 3m 56s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running benches/hot_paths.rs (target/release/build/pdvim/7a0726a1f6c6d336/out/hot_paths-7a0726a1f6c6d336)
+Gnuplot not found, using plotters backend
+timing a page of 64 lines
+Benchmarking page/record
+Benchmarking page/record: Warming up for 3.0000 s
+Benchmarking page/record: Collecting 100 samples in estimated 7.7074 s (10k iterations)
+Benchmarking page/record: Analyzing
+page/record             time:   [760.69 µs 763.43 µs 765.96 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  2 (2.00%) low severe
+  3 (3.00%) low mild
+Benchmarking page/render/1
+Benchmarking page/render/1: Warming up for 3.0000 s
+Benchmarking page/render/1: Collecting 100 samples in estimated 5.1824 s (2600 iterations)
+Benchmarking page/render/1: Analyzing
+page/render/1           time:   [1.9810 ms 1.9869 ms 1.9926 ms]
+Found 6 outliers among 100 measurements (6.00%)
+  5 (5.00%) low mild
+  1 (1.00%) high mild
+Benchmarking page/render recoloured/1
+Benchmarking page/render recoloured/1: Warming up for 3.0000 s
+Benchmarking page/render recoloured/1: Collecting 100 samples in estimated 5.2091 s (2300 iterations)
+Benchmarking page/render recoloured/1: Analyzing
+page/render recoloured/1
+                        time:   [2.2526 ms 2.2582 ms 2.2636 ms]
+Found 4 outliers among 100 measurements (4.00%)
+  3 (3.00%) low mild
+  1 (1.00%) high mild
+Benchmarking page/render/2.5
+Benchmarking page/render/2.5: Warming up for 3.0000 s
+Benchmarking page/render/2.5: Collecting 100 samples in estimated 5.4357 s (900 iterations)
+Benchmarking page/render/2.5: Analyzing
+page/render/2.5         time:   [5.9771 ms 5.9903 ms 6.0037 ms]
+Found 7 outliers among 100 measurements (7.00%)
+  5 (5.00%) low mild
+  1 (1.00%) high mild
+  1 (1.00%) high severe
+Benchmarking page/render recoloured/2.5
+Benchmarking page/render recoloured/2.5: Warming up for 3.0000 s
+Benchmarking page/render recoloured/2.5: Collecting 100 samples in estimated 5.3304 s (700 iterations)
+Benchmarking page/render recoloured/2.5: Analyzing
+page/render recoloured/2.5
+                        time:   [7.5605 ms 7.5766 ms 7.5934 ms]
+Found 5 outliers among 100 measurements (5.00%)
+  1 (1.00%) low mild
+  4 (4.00%) high mild
+Benchmarking page/read text
+Benchmarking page/read text: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 7.5s, enable flat sampling, or reduce sample count to 50.
+Benchmarking page/read text: Collecting 100 samples in estimated 7.4670 s (5050 iterations)
+Benchmarking page/read text: Analyzing
+page/read text          time:   [1.4559 ms 1.4614 ms 1.4667 ms]
+Found 8 outliers among 100 measurements (8.00%)
+  4 (4.00%) low severe
+  2 (2.00%) low mild
+  2 (2.00%) high mild
+
+Benchmarking text/search/e
+Benchmarking text/search/e: Warming up for 3.0000 s
+Benchmarking text/search/e: Collecting 100 samples in estimated 5.9210 s (30k iterations)
+Benchmarking text/search/e: Analyzing
+text/search/e           time:   [194.24 µs 195.54 µs 196.78 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  2 (2.00%) low mild
+  3 (3.00%) high mild
+Benchmarking text/search/the
+Benchmarking text/search/the: Warming up for 3.0000 s
+Benchmarking text/search/the: Collecting 100 samples in estimated 5.3420 s (30k iterations)
+Benchmarking text/search/the: Analyzing
+text/search/the         time:   [174.77 µs 175.83 µs 176.89 µs]
+Found 11 outliers among 100 measurements (11.00%)
+  1 (1.00%) low severe
+  3 (3.00%) low mild
+  4 (4.00%) high mild
+  3 (3.00%) high severe
+Benchmarking text/search/a sentence ending
+Benchmarking text/search/a sentence ending: Warming up for 3.0000 s
+Benchmarking text/search/a sentence ending: Collecting 100 samples in estimated 5.2514 s (30k iterations)
+Benchmarking text/search/a sentence ending: Analyzing
+text/search/a sentence ending
+                        time:   [170.91 µs 172.12 µs 173.32 µs]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+Benchmarking text/flash/t
+Benchmarking text/flash/t: Warming up for 3.0000 s
+Benchmarking text/flash/t: Collecting 100 samples in estimated 5.1253 s (25k iterations)
+Benchmarking text/flash/t: Analyzing
+text/flash/t            time:   [202.55 µs 203.98 µs 205.42 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  1 (1.00%) low severe
+  1 (1.00%) low mild
+  2 (2.00%) high mild
+Benchmarking text/flash/the
+Benchmarking text/flash/the: Warming up for 3.0000 s
+Benchmarking text/flash/the: Collecting 100 samples in estimated 5.6938 s (10k iterations)
+Benchmarking text/flash/the: Analyzing
+text/flash/the          time:   [562.72 µs 566.29 µs 570.02 µs]
+Found 5 outliers among 100 measurements (5.00%)
+  1 (1.00%) low severe
+  1 (1.00%) low mild
+  3 (3.00%) high mild
+Benchmarking text/flash/the cu
+Benchmarking text/flash/the cu: Warming up for 3.0000 s
+
+Warning: Unable to complete 100 samples in 5.0s. You may wish to increase target time to 5.4s, enable flat sampling, or reduce sample count to 60.
+Benchmarking text/flash/the cu: Collecting 100 samples in estimated 5.3850 s (5050 iterations)
+Benchmarking text/flash/the cu: Analyzing
+text/flash/the cu       time:   [1.0654 ms 1.0733 ms 1.0810 ms]
+Found 10 outliers among 100 measurements (10.00%)
+  2 (2.00%) low severe
+  2 (2.00%) low mild
+  6 (6.00%) high mild
+Benchmarking text/sentences
+Benchmarking text/sentences: Warming up for 3.0000 s
+Benchmarking text/sentences: Collecting 100 samples in estimated 5.0452 s (157k iterations)
+Benchmarking text/sentences: Analyzing
+text/sentences          time:   [32.156 µs 32.244 µs 32.331 µs]
+Found 4 outliers among 100 measurements (4.00%)
+  1 (1.00%) low severe
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+Benchmarking text/paragraphs
+Benchmarking text/paragraphs: Warming up for 3.0000 s
+Benchmarking text/paragraphs: Collecting 100 samples in estimated 5.0104 s (449k iterations)
+Benchmarking text/paragraphs: Analyzing
+text/paragraphs         time:   [11.138 µs 11.160 µs 11.182 µs]
+Found 11 outliers among 100 measurements (11.00%)
+  3 (3.00%) low mild
+  6 (6.00%) high mild
+  2 (2.00%) high severe
+
+Benchmarking config defaults
+Benchmarking config defaults: Warming up for 3.0000 s
+Benchmarking config defaults: Collecting 100 samples in estimated 6.4252 s (15k iterations)
+Benchmarking config defaults: Analyzing
+config defaults         time:   [421.93 µs 423.59 µs 425.15 µs]
+Found 3 outliers among 100 measurements (3.00%)
+  2 (2.00%) low mild
+  1 (1.00%) high mild
+
+Benchmarking layout/lay out/100
+Benchmarking layout/lay out/100: Warming up for 3.0000 s
+Benchmarking layout/lay out/100: Collecting 100 samples in estimated 5.0110 s (1.9M iterations)
+Benchmarking layout/lay out/100: Analyzing
+layout/lay out/100      time:   [2.6234 µs 2.6344 µs 2.6453 µs]
+Found 7 outliers among 100 measurements (7.00%)
+  2 (2.00%) low severe
+  4 (4.00%) low mild
+  1 (1.00%) high mild
+Benchmarking layout/pages in view/100
+Benchmarking layout/pages in view/100: Warming up for 3.0000 s
+Benchmarking layout/pages in view/100: Collecting 100 samples in estimated 5.0041 s (3.2M iterations)
+Benchmarking layout/pages in view/100: Analyzing
+layout/pages in view/100
+                        time:   [1.5654 µs 1.5736 µs 1.5800 µs]
+Found 9 outliers among 100 measurements (9.00%)
+  6 (6.00%) low severe
+  3 (3.00%) low mild
+Benchmarking layout/lay out/10000
+Benchmarking layout/lay out/10000: Warming up for 3.0000 s
+Benchmarking layout/lay out/10000: Collecting 100 samples in estimated 5.2997 s (45k iterations)
+Benchmarking layout/lay out/10000: Analyzing
+layout/lay out/10000    time:   [116.52 µs 116.73 µs 116.94 µs]
+Found 7 outliers among 100 measurements (7.00%)
+  1 (1.00%) low mild
+  5 (5.00%) high mild
+  1 (1.00%) high severe
+Benchmarking layout/pages in view/10000
+Benchmarking layout/pages in view/10000: Warming up for 3.0000 s
+Benchmarking layout/pages in view/10000: Collecting 100 samples in estimated 5.0114 s (1.7M iterations)
+Benchmarking layout/pages in view/10000: Analyzing
+layout/pages in view/10000
+                        time:   [2.9359 µs 2.9412 µs 2.9468 µs]
+Found 6 outliers among 100 measurements (6.00%)
+  2 (2.00%) low mild
+  2 (2.00%) high mild
+  2 (2.00%) high severe
+

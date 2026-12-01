@@ -1,0 +1,21 @@
+STATUS 13:58:55 FUZZ-EXIT pdf 0
+STATUS 13:59:11 FUZZ-EXIT reader 0
+STATUS 13:59:14 FUZZ-EXIT command 0
+STATUS 13:59:21 FUZZ-EXIT modes 0
+STATUS 13:59:32 FUZZ-EXIT keys 0
+STATUS 13:59:41 FUZZ-EXIT config 0
+STATUS 14:00:00 FUZZ-EXIT formats 0
+STATUS 14:00:00 LAST pdf #1126002: cov: 1896 ft: 7316 corp: 850 exec/s: 22 oom/timeout/crash: 10/2/0 time: 10806s job: 291 dft_time: 0
+STATUS 14:00:00 LAST formats #445464: cov: 1450 ft: 7331 corp: 753 exec/s: 6 oom/timeout/crash: 0/0/0 time: 10872s job: 290 dft_time: 0
+STATUS 14:00:00 LAST config #6826935: cov: 5147 ft: 24091 corp: 4546 exec/s: 185 oom/timeout/crash: 0/0/0 time: 10853s job: 289 dft_time: 0
+STATUS 14:00:00 LAST command #99588374: cov: 2476 ft: 7641 corp: 1995 exec/s: 2980 oom/timeout/crash: 0/0/0 time: 10826s job: 289 dft_time: 0
+STATUS 14:00:00 LAST keys #224262570: cov: 471 ft: 2504 corp: 669 exec/s: 7919 oom/timeout/crash: 0/0/0 time: 10846s job: 290 dft_time: 0
+STATUS 14:00:00 LAST modes #627891: cov: 4897 ft: 21846 corp: 2303 exec/s: 16 oom/timeout/crash: 0/0/0 time: 10833s job: 288 dft_time: 0
+STATUS 14:00:00 LAST reader #51189171: cov: 695 ft: 4757 corp: 848 exec/s: 1035 oom/timeout/crash: 0/0/0 time: 10821s job: 289 dft_time: 0
+STATUS 14:00:00 CORPUS command 1980
+STATUS 14:00:00 CORPUS config 4548
+STATUS 14:00:00 CORPUS formats 744
+STATUS 14:00:00 CORPUS keys 657
+STATUS 14:00:00 CORPUS modes 2297
+STATUS 14:00:00 CORPUS pdf 825
+STATUS 14:00:00 CORPUS reader 847

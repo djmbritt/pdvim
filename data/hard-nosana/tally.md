@@ -1,0 +1,54 @@
+tested 4169 of 4169; untested 0: {'MissedMutant': 988, 'Unviable': 896, 'CaughtMutant': 2097, 'Timeout': 188}
+missed among those that built: 988/3273 = 30.2%
+
+| File | Caught | Missed | Timeout | Unviable | Missed, share |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `src/app.rs` | 227 | 294 | 4 | 287 | 56% |
+| `src/backend.rs` | 260 | 148 | 7 | 53 | 36% |
+| `src/app/forms.rs` | 42 | 101 | 1 | 30 | 70% |
+| `src/reader.rs` | 266 | 67 | 2 | 18 | 20% |
+| `src/visual.rs` | 290 | 62 | 14 | 36 | 17% |
+| `src/app/markings.rs` | 7 | 32 | 62 | 66 | 32% |
+| `src/app/links.rs` | 26 | 32 | 0 | 39 | 55% |
+| `src/app/reflow.rs` | 18 | 21 | 2 | 26 | 51% |
+| `src/contents.rs` | 130 | 19 | 2 | 13 | 13% |
+| `src/app/info.rs` | 29 | 17 | 0 | 4 | 37% |
+| `src/manual.rs` | 51 | 17 | 13 | 1 | 21% |
+| `src/complete.rs` | 31 | 16 | 0 | 3 | 34% |
+| `src/app/overview.rs` | 0 | 16 | 29 | 29 | 36% |
+| `src/fonts.rs` | 5 | 15 | 0 | 6 | 75% |
+| `src/config.rs` | 9 | 12 | 0 | 7 | 57% |
+| `src/app/flash.rs` | 1 | 12 | 0 | 13 | 92% |
+| `src/app/unlock.rs` | 4 | 11 | 0 | 8 | 73% |
+| `src/command.rs` | 172 | 9 | 0 | 18 | 5% |
+| `src/app/pointer.rs` | 15 | 9 | 15 | 37 | 23% |
+| `src/markings.rs` | 43 | 9 | 0 | 6 | 17% |
+| `src/app/bars.rs` | 4 | 8 | 0 | 4 | 67% |
+| `src/dirs.rs` | 0 | 6 | 0 | 0 | 100% |
+| `src/history.rs` | 30 | 6 | 0 | 6 | 17% |
+| `src/app/incsearch.rs` | 8 | 6 | 0 | 5 | 43% |
+| `src/flash.rs` | 19 | 5 | 0 | 2 | 21% |
+| `src/picker.rs` | 10 | 5 | 0 | 9 | 33% |
+| `src/app/tabs.rs` | 14 | 5 | 0 | 8 | 26% |
+| `src/shell.rs` | 14 | 4 | 1 | 6 | 21% |
+| `src/outline.rs` | 40 | 4 | 2 | 6 | 9% |
+| `src/overview.rs` | 7 | 3 | 0 | 8 | 30% |
+| `src/paths.rs` | 15 | 3 | 0 | 1 | 17% |
+| `src/help.rs` | 21 | 2 | 0 | 2 | 9% |
+| `src/hints.rs` | 19 | 2 | 0 | 13 | 10% |
+| `src/app/copy.rs` | 4 | 2 | 0 | 20 | 33% |
+| `src/app/matches.rs` | 5 | 2 | 13 | 4 | 10% |
+| `src/app/mode.rs` | 1 | 2 | 0 | 2 | 67% |
+| `src/app/paragraphs.rs` | 0 | 2 | 11 | 11 | 15% |
+| `src/input.rs` | 1 | 1 | 0 | 3 | 50% |
+| `src/notes.rs` | 24 | 1 | 0 | 0 | 4% |
+| `src/jumps.rs` | 10 | 0 | 0 | 3 | 0% |
+| `src/recall.rs` | 12 | 0 | 0 | 0 | 0% |
+| `src/recolor.rs` | 5 | 0 | 0 | 4 | 0% |
+| `src/theme.rs` | 8 | 0 | 0 | 9 | 0% |
+| `src/prose.rs` | 30 | 0 | 0 | 0 | 0% |
+| `src/app/chapters.rs` | 1 | 0 | 0 | 4 | 0% |
+| `src/app/run.rs` | 7 | 0 | 0 | 16 | 0% |
+| `src/layout.rs` | 93 | 0 | 9 | 29 | 0% |
+| `src/num.rs` | 9 | 0 | 0 | 0 | 0% |
+| `src/keymap.rs` | 60 | 0 | 1 | 21 | 0% |

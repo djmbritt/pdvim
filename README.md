@@ -36,6 +36,7 @@ git worktree add ../pdvim-experiments experiments
 | 008 | [Rewriting MuPDF in Rust](008-rust-mupdf.md) (to do) | Can what pdvim uses of MuPDF be rewritten in Rust? |
 | 009 | [PDF libraries in Rust, C and C++](009-pdf-libraries.md) | Is there a library pdvim should use instead of MuPDF, or beside it? |
 | 010 | [iced, Rune and GPUI on an RTX 4090](010-on-a-4090.md) | What do the three toolkits do on a discrete NVIDIA card, and does their order hold? |
+| 011 | [A big fuzz and mutation run on Nosana](011-fuzzing-and-mutants-on-nosana.md) | How well do the tests catch changes to the code, over every mutant, and what does hours of fuzzing find? |
 
 ## Measuring again
 

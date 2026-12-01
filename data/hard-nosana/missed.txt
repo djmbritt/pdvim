@@ -1,0 +1,988 @@
+src/app.rs:87:60: replace + with -
+src/app.rs:87:60: replace + with *
+src/app.rs:87:49: replace + with -
+src/app.rs:87:49: replace + with *
+src/app.rs:87:37: replace + with -
+src/app.rs:87:37: replace + with *
+src/app.rs:87:31: replace * with +
+src/app.rs:87:31: replace * with /
+src/app.rs:87:43: replace * with +
+src/app.rs:87:43: replace * with /
+src/app.rs:352:9: replace Tab::name -> String with String::new()
+src/app.rs:352:9: replace Tab::name -> String with "xyzzy".into()
+src/app.rs:364:9: replace Tab::holds -> bool with false
+src/app.rs:367:13: replace || with && in Tab::holds
+src/app.rs:370:53: replace == with != in Tab::holds
+src/app.rs:637:5: replace run -> iced::Result with Ok(Default::default())
+src/app.rs:643:13: delete field platform_specific from struct window::Settings expression in run
+src/app.rs:705:17: delete field columns from struct Fresh expression in App::boot
+src/app.rs:748:41: replace && with || in App::boot
+src/app.rs:761:9: replace App::follow_system with ()
+src/app.rs:768:42: replace == with != in App::follow_system
+src/app.rs:830:9: replace App::source with ()
+src/app.rs:831:43: replace && with || in App::source
+src/app.rs:840:9: replace App::title -> String with String::new()
+src/app.rs:840:9: replace App::title -> String with "xyzzy".into()
+src/app.rs:895:20: replace match guard matches!(self.asking, Some(Question::Quit | Question::DiscardAll)) with true in App::update
+src/app.rs:895:20: replace match guard matches!(self.asking, Some(Question::Quit | Question::DiscardAll)) with false in App::update
+src/app.rs:880:45: replace && with || in App::update
+src/app.rs:880:61: replace > with == in App::update
+src/app.rs:880:61: replace > with < in App::update
+src/app.rs:880:61: replace > with >= in App::update
+src/app.rs:986:66: replace match guard yes with true in App::on_keyboard
+src/app.rs:986:66: replace match guard yes with false in App::on_keyboard
+src/app.rs:1022:28: delete ! in App::on_keyboard
+src/app.rs:1120:62: replace && with || in App::read_text
+src/app.rs:1152:33: replace && with || in App::on_text
+src/app.rs:1152:87: replace == with != in App::on_text
+src/app.rs:1361:38: replace match guard Some(*made_in) == id with true in App::select_again
+src/app.rs:1442:40: replace match guard *last == page with true in App::highlight
+src/app.rs:1442:40: replace match guard *last == page with false in App::highlight
+src/app.rs:1442:46: replace == with != in App::highlight
+src/app.rs:1520:25: replace == with != in App::on_saved
+src/app.rs:1537:68: replace != with == in App::write
+src/app.rs:1541:16: delete ! in App::write
+src/app.rs:1560:12: delete ! in App::write_and_close
+src/app.rs:1576:18: replace == with != in App::write_all
+src/app.rs:1598:53: replace == with != in App::close_document
+src/app.rs:1602:18: replace == with != in App::close_document
+src/app.rs:1671:29: replace match guard chapters.is_empty() with false in App::on_outline
+src/app.rs:1698:21: delete ! in App::on_outline_guessed
+src/app.rs:1700:12: delete ! in App::on_outline_guessed
+src/app.rs:1709:51: replace && with || in App::on_outline_guessed
+src/app.rs:1732:9: replace App::arrive -> Option<Place> with None
+src/app.rs:1732:61: replace == with != in App::arrive
+src/app.rs:1739:9: replace App::load_marks -> HashMap<char, Place> with HashMap::new()
+src/app.rs:1766:21: replace match guard back with true in App::step_jumps
+src/app.rs:1766:21: replace match guard back with false in App::step_jumps
+src/app.rs:1810:13: delete match arm Some(Err(error)) in App::set_mark
+src/app.rs:1838:21: replace match guard back with true in App::go_to_mark
+src/app.rs:1838:21: replace match guard back with false in App::go_to_mark
+src/app.rs:1872:31: replace match guard document.path == path with true in App::go_to_global_mark
+src/app.rs:1872:31: replace match guard document.path == path with false in App::go_to_global_mark
+src/app.rs:1872:45: replace == with != in App::go_to_global_mark
+src/app.rs:1880:9: replace App::list_marks with ()
+src/app.rs:1897:20: delete ! in App::list_marks
+src/app.rs:1897:59: replace == with != in App::list_marks
+src/app.rs:1918:9: replace App::delete_marks with ()
+src/app.rs:1955:9: replace App::on_outline_outcome with ()
+src/app.rs:1974:9: replace App::list_rows -> usize with 0
+src/app.rs:1974:9: replace App::list_rows -> usize with 1
+src/app.rs:1974:37: replace - with + in App::list_rows
+src/app.rs:1974:37: replace - with / in App::list_rows
+src/app.rs:1976:42: replace / with % in App::list_rows
+src/app.rs:1976:42: replace / with * in App::list_rows
+src/app.rs:1984:9: replace App::sidebar_rows -> usize with 0
+src/app.rs:1984:9: replace App::sidebar_rows -> usize with 1
+src/app.rs:1984:78: replace - with + in App::sidebar_rows
+src/app.rs:1984:78: replace - with / in App::sidebar_rows
+src/app.rs:1984:58: replace / with % in App::sidebar_rows
+src/app.rs:1984:58: replace / with * in App::sidebar_rows
+src/app.rs:1984:50: replace - with + in App::sidebar_rows
+src/app.rs:1984:50: replace - with / in App::sidebar_rows
+src/app.rs:1996:13: delete match arm Action::ShowRecent in App::show_panel
+src/app.rs:1997:13: delete match arm Action::ShowHelp in App::show_panel
+src/app.rs:1998:13: delete match arm Action::ShowInfo in App::show_panel
+src/app.rs:2006:9: replace App::show_help with ()
+src/app.rs:2013:9: replace App::help_rows -> usize with 0
+src/app.rs:2013:9: replace App::help_rows -> usize with 1
+src/app.rs:2013:65: replace / with % in App::help_rows
+src/app.rs:2013:65: replace / with * in App::help_rows
+src/app.rs:2013:50: replace - with + in App::help_rows
+src/app.rs:2013:50: replace - with / in App::help_rows
+src/app.rs:2019:9: replace App::show_recent with ()
+src/app.rs:2021:34: replace && with || in App::show_recent
+src/app.rs:2028:9: replace App::recent_entries -> Vec<Entry<PathBuf>> with vec![]
+src/app.rs:2040:9: replace App::recent_documents -> Vec<PathBuf> with vec![]
+src/app.rs:2040:9: replace App::recent_documents -> Vec<PathBuf> with vec![Default::default()]
+src/app.rs:2053:47: replace && with || in App::recent_documents
+src/app.rs:2053:39: replace != with == in App::recent_documents
+src/app.rs:2076:20: replace match guard matches!( prompt, Prompt::Command | Prompt::SearchForward | Prompt::SearchBackward ) with true in App::on_prompt_key
+src/app.rs:2076:20: replace match guard matches!( prompt, Prompt::Command | Prompt::SearchForward | Prompt::SearchBackward ) with false in App::on_prompt_key
+src/app.rs:2103:18: replace match guard prompt == Prompt::Command with true in App::on_prompt_key
+src/app.rs:2103:18: replace match guard prompt == Prompt::Command with false in App::on_prompt_key
+src/app.rs:2081:39: replace == with != in App::on_prompt_key
+src/app.rs:2087:40: replace == with != in App::on_prompt_key
+src/app.rs:2094:43: replace == with != in App::on_prompt_key
+src/app.rs:2103:25: replace == with != in App::on_prompt_key
+src/app.rs:2104:39: replace == with != in App::on_prompt_key
+src/app.rs:2140:25: delete match arm Key::ShiftSpace in App::on_prompt_key
+src/app.rs:2212:9: replace App::visual_actions -> String with String::new()
+src/app.rs:2212:9: replace App::visual_actions -> String with "xyzzy".into()
+src/app.rs:2243:22: replace && with || in App::visual_actions
+src/app.rs:2259:9: replace App::listed_actions -> String with String::new()
+src/app.rs:2259:9: replace App::listed_actions -> String with "xyzzy".into()
+src/app.rs:2264:22: replace != with == in App::listed_actions
+src/app.rs:2273:9: replace App::paste with ()
+src/app.rs:2281:23: replace != with == in App::paste
+src/app.rs:2288:9: replace App::load_typed with ()
+src/app.rs:2305:9: replace App::remember_typed with ()
+src/app.rs:2370:24: delete ! in App::run_command
+src/app.rs:2390:36: replace > with == in App::run_command
+src/app.rs:2390:36: replace > with < in App::run_command
+src/app.rs:2390:36: replace > with >= in App::run_command
+src/app.rs:2397:51: delete - in App::run_command
+src/app.rs:2414:20: delete ! in App::run_command
+src/app.rs:2440:39: replace == with != in App::apply_setting
+src/app.rs:2442:54: delete ! in App::apply_setting
+src/app.rs:2448:46: replace && with || in App::apply_setting
+src/app.rs:2448:49: delete ! in App::apply_setting
+src/app.rs:2471:46: replace && with || in App::apply_setting
+src/app.rs:2471:49: delete ! in App::apply_setting
+src/app.rs:2502:13: delete match arm Action::GotoTab(tab) in App::switch_tab
+src/app.rs:2532:13: delete match arm Action::FollowLink(LinkGoal::Follow) in App::act
+src/app.rs:2588:20: replace match guard self.in_book() with false in App::act
+src/app.rs:2610:34: replace < with <= in App::on_wheel
+src/app.rs:2722:18: replace == with != in App::on_opened
+src/app.rs:2790:9: replace App::starting_look with ()
+src/app.rs:2809:12: delete ! in App::set_trim
+src/app.rs:2829:9: replace App::on_measured with ()
+src/app.rs:2864:9: replace App::on_rendered with ()
+src/app.rs:2888:34: replace || with && in App::render_missing
+src/app.rs:2888:28: replace < with == in App::render_missing
+src/app.rs:2888:28: replace < with > in App::render_missing
+src/app.rs:2888:28: replace < with <= in App::render_missing
+src/app.rs:2888:54: replace < with == in App::render_missing
+src/app.rs:2888:54: replace < with > in App::render_missing
+src/app.rs:2888:54: replace < with <= in App::render_missing
+src/app.rs:2893:44: replace * with / in App::render_missing
+src/app.rs:2903:27: replace * with / in App::render_missing
+src/app.rs:2922:40: delete ! in App::render_missing
+src/app.rs:2930:53: replace == with != in App::render_missing
+src/app.rs:2933:34: replace || with && in App::render_missing
+src/app.rs:2940:17: delete field page from struct RenderJob expression in App::render_missing
+src/app.rs:2941:17: delete field scale from struct RenderJob expression in App::render_missing
+src/app.rs:2942:17: delete field clip from struct RenderJob expression in App::render_missing
+src/app.rs:3006:49: replace >= with < in App::on_found
+src/app.rs:3009:43: replace <= with > in App::on_found
+src/app.rs:3037:38: replace == with != in App::step_search
+src/app.rs:3063:9: replace App::next_id -> u64 with 0
+src/app.rs:3063:9: replace App::next_id -> u64 with 1
+src/app.rs:3127:37: replace || with && in App::remove_tab
+src/app.rs:3131:25: replace > with == in App::remove_tab
+src/app.rs:3131:25: replace > with < in App::remove_tab
+src/app.rs:3131:25: replace > with >= in App::remove_tab
+src/app.rs:3139:9: replace App::remember with ()
+src/app.rs:3168:9: replace App::question -> String with String::new()
+src/app.rs:3168:9: replace App::question -> String with "xyzzy".into()
+src/app.rs:3189:44: replace == with != in App::question
+src/app.rs:3197:9: replace App::unsaved -> impl Iterator<Item =&Document> with ::std::iter::empty()
+src/app.rs:3206:9: replace App::restore_session -> Vec<Task<Message>> with vec![]
+src/app.rs:3257:44: replace == with != in App::current_theme
+src/app.rs:3278:9: replace App::palette -> Palette with Default::default()
+src/app.rs:3373:37: replace && with || in App::view
+src/app.rs:3373:19: delete ! in App::view
+src/app.rs:3382:9: replace App::tab_bar -> Option<Element<'_, Message>> with None
+src/app.rs:3383:32: replace || with && in App::tab_bar
+src/app.rs:3383:28: replace < with == in App::tab_bar
+src/app.rs:3383:28: replace < with > in App::tab_bar
+src/app.rs:3383:28: replace < with <= in App::tab_bar
+src/app.rs:3383:35: delete ! in App::tab_bar
+src/app.rs:3387:33: replace == with != in App::tab_bar
+src/app.rs:3440:21: delete field weight from struct Font expression in App::mode_badge
+src/app.rs:3523:13: delete match arm (Some((Prompt::Password, line)), _) in App::bar
+src/app.rs:3503:18: replace match guard self.visual.is_some() with true in App::bar
+src/app.rs:3503:18: replace match guard self.visual.is_some() with false in App::bar
+src/app.rs:3568:18: replace > with >= in append_pasted
+src/app.rs:3582:5: replace line_from -> String with String::new()
+src/app.rs:3582:5: replace line_from -> String with "xyzzy".into()
+src/app.rs:3676:29: replace > with >= in complete_with
+src/app.rs:3742:36: replace == with != in completions
+src/app.rs:3766:14: replace > with == in completions
+src/app.rs:3766:14: replace > with < in completions
+src/app.rs:3766:14: replace > with >= in completions
+src/app.rs:3801:21: delete field weight from struct Font expression in cheat_sheet
+src/app.rs:3918:37: replace * with + in contents
+src/app.rs:3918:37: replace * with / in contents
+src/app.rs:3955:9: delete field weight from struct Font expression in contents
+src/app.rs:4032:34: replace == with != in list
+src/app.rs:4122:9: replace <impl canvas::Program<Message> for Pages<'_>>::update -> Option<canvas::Action<Message>> with None
+src/app.rs:4126:54: replace || with && in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:48: replace > with == in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:48: replace > with < in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:48: replace > with >= in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:24: replace - with + in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:24: replace - with / in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:95: replace > with == in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:95: replace > with < in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:95: replace > with >= in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:70: replace - with + in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4126:70: replace - with / in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4133:51: replace - with + in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4133:51: replace - with / in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4133:74: replace - with + in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4133:74: replace - with / in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4137:68: replace match guard cursor.is_over(bounds) with true in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4137:68: replace match guard cursor.is_over(bounds) with false in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4140:66: replace match guard cursor.is_over(bounds) with true in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4140:66: replace match guard cursor.is_over(bounds) with false in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4152:63: replace match guard held.is_some() with true in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4152:63: replace match guard held.is_some() with false in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4156:20: replace match guard matches!( (*held, button), (Some(true), mouse::Button::Left) | (Some(false), mouse::Button::Middle) ) with true in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4156:20: replace match guard matches!( (*held, button), (Some(true), mouse::Button::Left) | (Some(false), mouse::Button::Middle) ) with false in <impl canvas::Program<Message> for Pages<'_>>::update
+src/app.rs:4178:9: replace <impl canvas::Program<Message> for Pages<'_>>::mouse_interaction -> mouse::Interaction with Default::default()
+src/app.rs:4179:27: replace && with || in <impl canvas::Program<Message> for Pages<'_>>::mouse_interaction
+src/app.rs:4192:56: replace && with || in <impl canvas::Program<Message> for Pages<'_>>::mouse_interaction
+src/app.rs:4220:9: replace <impl canvas::Program<Message> for Pages<'_>>::draw -> Vec<canvas::Geometry> with vec![]
+src/app.rs:4251:33: replace == with != in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4252:32: replace == with != in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4260:39: replace - with + in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4260:39: replace - with / in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4260:53: replace - with + in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4260:53: replace - with / in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4261:42: replace + with - in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4261:42: replace + with * in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4261:61: replace + with - in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4261:61: replace + with * in <impl canvas::Program<Message> for Pages<'_>>::draw
+src/app.rs:4287:9: replace <impl canvas::Program<Message> for Marks<'_>>::draw -> Vec<canvas::Geometry> with vec![]
+src/app.rs:4297:20: delete ! in <impl canvas::Program<Message> for Marks<'_>>::draw
+src/app.rs:4304:47: replace == with != in <impl canvas::Program<Message> for Marks<'_>>::draw
+src/app.rs:4379:5: replace draw_line_labels with ()
+src/app.rs:4403:47: replace - with + in draw_line_labels
+src/app.rs:4403:47: replace - with / in draw_line_labels
+src/app.rs:4403:34: replace - with + in draw_line_labels
+src/app.rs:4403:34: replace - with / in draw_line_labels
+src/app.rs:4410:26: replace * with + in label_size
+src/app.rs:4410:26: replace * with / in label_size
+src/app.rs:4410:44: replace * with + in label_size
+src/app.rs:4410:44: replace * with / in label_size
+src/app.rs:4416:5: replace draw_label with ()
+src/app.rs:4422:5: replace draw_text_label with ()
+src/app.rs:4426:9: delete field content from struct canvas::Text expression in draw_text_label
+src/app.rs:4427:9: delete field position from struct canvas::Text expression in draw_text_label
+src/app.rs:4428:9: delete field color from struct canvas::Text expression in draw_text_label
+src/app.rs:4429:9: delete field size from struct canvas::Text expression in draw_text_label
+src/app.rs:4430:9: delete field font from struct canvas::Text expression in draw_text_label
+src/app.rs:4434:9: delete field align_x from struct canvas::Text expression in draw_text_label
+src/app.rs:4435:9: delete field align_y from struct canvas::Text expression in draw_text_label
+src/app.rs:4427:39: replace + with - in draw_text_label
+src/app.rs:4427:39: replace + with * in draw_text_label
+src/app.rs:4427:52: replace / with % in draw_text_label
+src/app.rs:4427:52: replace / with * in draw_text_label
+src/app.rs:4427:68: replace + with - in draw_text_label
+src/app.rs:4427:68: replace + with * in draw_text_label
+src/app.rs:4427:82: replace / with % in draw_text_label
+src/app.rs:4427:82: replace / with * in draw_text_label
+src/app.rs:4431:13: delete field weight from struct Font expression in draw_text_label
+src/app.rs:4502:43: replace * with + in move_view
+src/app.rs:4502:43: replace * with / in move_view
+src/app.rs:4502:63: replace * with + in move_view
+src/app.rs:4502:63: replace * with / in move_view
+src/app.rs:4504:73: replace / with % in move_view
+src/app.rs:4504:73: replace / with * in move_view
+src/app.rs:4526:71: replace / with % in move_view
+src/app.rs:4526:71: replace / with * in move_view
+src/app.rs:4530:53: delete ! in move_view
+src/app.rs:4596:8: delete ! in jump_to
+src/app.rs:4607:5: replace hide_marks with ()
+src/app.rs:4620:5: replace platform_specific -> window::settings::PlatformSpecific with Default::default()
+src/app.rs:4623:13: delete field application_id from struct window::settings::PlatformSpecific expression in platform_specific
+src/app.rs:4638:5: replace open_externally -> std::io::Result<()> with Ok(())
+src/app.rs:4638:8: delete ! in open_externally
+src/app.rs:4678:5: replace index -> usize with 1
+src/app.rs:4683:5: replace steps -> f32 with 0.0
+src/app.rs:4683:5: replace steps -> f32 with 1.0
+src/app.rs:4683:5: replace steps -> f32 with -1.0
+src/app.rs:4684:14: replace < with == in steps
+src/app.rs:4684:14: replace < with > in steps
+src/app.rs:4684:14: replace < with <= in steps
+src/app.rs:4684:20: delete - in steps
+src/app.rs:4692:5: replace rectangle -> Rectangle with Default::default()
+src/app.rs:4695:27: replace - with + in rectangle
+src/app.rs:4696:29: replace - with + in rectangle
+src/app.rs:4702:5: replace tilde -> String with String::new()
+src/app.rs:4702:5: replace tilde -> String with "xyzzy".into()
+src/backend.rs:503:13: delete match arm mupdf::pdf::PdfAnnotationType::Squiggly in MarkupKind::of
+src/backend.rs:522:9: replace MarkupKind::noun -> &'static str with ""
+src/backend.rs:522:9: replace MarkupKind::noun -> &'static str with "xyzzy"
+src/backend.rs:533:9: replace MarkupKind::done -> &'static str with ""
+src/backend.rs:533:9: replace MarkupKind::done -> &'static str with "xyzzy"
+src/backend.rs:582:38: replace * with + in Marking::colour
+src/backend.rs:582:38: replace * with / in Marking::colour
+src/backend.rs:582:30: replace - with + in Marking::colour
+src/backend.rs:582:30: replace - with / in Marking::colour
+src/backend.rs:582:45: replace - with + in Marking::colour
+src/backend.rs:582:45: replace - with / in Marking::colour
+src/backend.rs:583:41: replace * with + in Marking::colour
+src/backend.rs:583:41: replace * with / in Marking::colour
+src/backend.rs:583:30: replace - with + in Marking::colour
+src/backend.rs:583:30: replace - with / in Marking::colour
+src/backend.rs:583:48: replace - with + in Marking::colour
+src/backend.rs:583:48: replace - with / in Marking::colour
+src/backend.rs:584:40: replace * with + in Marking::colour
+src/backend.rs:584:40: replace * with / in Marking::colour
+src/backend.rs:584:30: replace - with + in Marking::colour
+src/backend.rs:584:30: replace - with / in Marking::colour
+src/backend.rs:584:47: replace - with + in Marking::colour
+src/backend.rs:584:47: replace - with / in Marking::colour
+src/backend.rs:891:5: replace file_path -> Result<&str, mupdf::Error> with Ok("")
+src/backend.rs:891:5: replace file_path -> Result<&str, mupdf::Error> with Ok("xyzzy")
+src/backend.rs:959:26: delete ! in opened
+src/backend.rs:960:8: delete ! in opened
+src/backend.rs:960:18: replace && with || in opened
+src/backend.rs:983:14: replace > with >= in page_sizes
+src/backend.rs:1011:5: replace examine with ()
+src/backend.rs:1126:17: replace < with <= in text_hits
+src/backend.rs:1126:45: replace < with <= in text_hits
+src/backend.rs:1166:19: replace > with >= in match_at
+src/backend.rs:1214:67: replace / with % in page_content
+src/backend.rs:1214:67: replace / with * in page_content
+src/backend.rs:1216:33: replace - with + in page_content
+src/backend.rs:1216:33: replace - with / in page_content
+src/backend.rs:1217:31: replace - with + in page_content
+src/backend.rs:1217:31: replace - with / in page_content
+src/backend.rs:1218:35: replace + with - in page_content
+src/backend.rs:1218:35: replace + with * in page_content
+src/backend.rs:1219:37: replace + with - in page_content
+src/backend.rs:1219:37: replace + with * in page_content
+src/backend.rs:1261:5: replace guess_outline -> Result<Vec<Chapter>, mupdf::Error> with Ok(vec![])
+src/backend.rs:1269:28: replace > with == in guess_outline
+src/backend.rs:1269:28: replace > with < in guess_outline
+src/backend.rs:1269:28: replace > with >= in guess_outline
+src/backend.rs:1286:5: replace styled_text -> Result<crate::contents::PageText, mupdf::Error> with Ok(Default::default())
+src/backend.rs:1305:23: replace += with -= in styled_text
+src/backend.rs:1305:23: replace += with *= in styled_text
+src/backend.rs:1307:21: replace || with && in styled_text
+src/backend.rs:1313:27: replace || with && in styled_text
+src/backend.rs:1313:22: replace == with != in styled_text
+src/backend.rs:1319:29: replace / with % in styled_text
+src/backend.rs:1319:29: replace / with * in styled_text
+src/backend.rs:1320:46: replace > with == in styled_text
+src/backend.rs:1320:46: replace > with < in styled_text
+src/backend.rs:1320:46: replace > with >= in styled_text
+src/backend.rs:1321:31: replace - with + in styled_text
+src/backend.rs:1321:31: replace - with / in styled_text
+src/backend.rs:1322:30: replace - with + in styled_text
+src/backend.rs:1322:30: replace - with / in styled_text
+src/backend.rs:1323:33: replace - with + in styled_text
+src/backend.rs:1323:33: replace - with / in styled_text
+src/backend.rs:1342:76: replace < with <= in settle
+src/backend.rs:1366:19: replace > with == in untitled
+src/backend.rs:1366:19: replace > with >= in untitled
+src/backend.rs:1485:23: replace - with + in relative
+src/backend.rs:1486:22: replace - with + in relative
+src/backend.rs:1487:24: replace - with + in relative
+src/backend.rs:1488:25: replace - with + in relative
+src/backend.rs:1547:28: replace match guard option.is_array()? with true in options
+src/backend.rs:1560:8: delete ! in fill_in
+src/backend.rs:1601:27: replace == with != in highlight_in
+src/backend.rs:1670:33: replace < with == in restore_in
+src/backend.rs:1670:33: replace < with > in restore_in
+src/backend.rs:1670:33: replace < with <= in restore_in
+src/backend.rs:1749:59: replace > with >= in read_marking
+src/backend.rs:1842:31: replace + with * in quads
+src/backend.rs:1856:8: delete ! in editable
+src/backend.rs:1948:27: replace match guard error.kind() == std::io::ErrorKind::AlreadyExists && attempt < 100 with true in rewrite_file
+src/backend.rs:1948:27: replace match guard error.kind() == std::io::ErrorKind::AlreadyExists && attempt < 100 with false in rewrite_file
+src/backend.rs:1948:77: replace && with || in rewrite_file
+src/backend.rs:1948:40: replace == with != in rewrite_file
+src/backend.rs:1948:88: replace < with == in rewrite_file
+src/backend.rs:1948:88: replace < with > in rewrite_file
+src/backend.rs:1948:88: replace < with <= in rewrite_file
+src/backend.rs:1959:51: replace - with + in quad_area
+src/backend.rs:1960:51: replace - with + in quad_area
+src/backend.rs:2025:11: replace > with >= in right_to_left
+src/backend.rs:2039:64: replace && with || in in_reading_order
+src/backend.rs:2039:57: replace == with != in in_reading_order
+src/backend.rs:2045:61: replace + with * in in_reading_order
+src/backend.rs:2052:17: replace < with == in in_reading_order
+src/backend.rs:2052:17: replace < with > in in_reading_order
+src/backend.rs:2052:17: replace < with <= in in_reading_order
+src/backend.rs:2059:38: replace || with && in in_reading_order
+src/backend.rs:2078:56: replace && with || in in_reading_order
+src/backend.rs:2078:46: replace <= with > in in_reading_order
+src/backend.rs:2078:66: replace <= with > in in_reading_order
+src/backend.rs:2080:17: replace && with || in in_reading_order
+src/backend.rs:2079:48: replace <= with > in in_reading_order
+src/backend.rs:2080:65: replace < with == in in_reading_order
+src/backend.rs:2080:65: replace < with > in in_reading_order
+src/backend.rs:2080:65: replace < with <= in in_reading_order
+src/backend.rs:2080:41: replace - with + in in_reading_order
+src/backend.rs:2080:41: replace - with / in in_reading_order
+src/backend.rs:2081:20: replace || with && in in_reading_order
+src/backend.rs:2083:80: replace && with || in in_reading_order
+src/backend.rs:2083:43: replace && with || in in_reading_order
+src/backend.rs:2083:46: delete ! in in_reading_order
+src/backend.rs:2109:25: replace -= with += in export_page
+src/backend.rs:2117:72: replace / with % in export_page
+src/backend.rs:2117:72: replace / with * in export_page
+src/backend.rs:2138:25: replace == with != in export_page
+src/backend.rs:2165:23: replace - with + in page_figures
+src/backend.rs:2166:22: replace - with + in page_figures
+src/backend.rs:2167:24: replace - with + in page_figures
+src/backend.rs:2168:25: replace - with + in page_figures
+src/backend.rs:2194:31: replace < with <= in Noting::shape
+src/backend.rs:2237:9: replace <impl mupdf::NativeDevice for Noting>::fill_image with ()
+src/backend.rs:2263:55: replace * with + in figures
+src/backend.rs:2263:42: replace - with + in figures
+src/backend.rs:2263:42: replace - with / in figures
+src/backend.rs:2263:70: replace - with / in figures
+src/backend.rs:2272:45: replace < with <= in figures
+src/backend.rs:2277:34: replace + with * in figures
+src/backend.rs:2278:41: replace + with - in figures
+src/backend.rs:2278:41: replace + with * in figures
+src/backend.rs:2279:41: replace + with - in figures
+src/backend.rs:2280:41: replace + with - in figures
+src/backend.rs:2347:24: replace - with + in figures
+src/backend.rs:2391:5: replace discard with ()
+src/backend.rs:2490:5: replace paint with ()
+src/backend.rs:2653:9: replace Worker::render_waiting with ()
+src/backend.rs:2726:61: replace < with <= in Worker::search
+src/backend.rs:2773:9: replace Worker::measure -> Result<Vec<Rect>, mupdf::Error> with Ok(vec![])
+src/backend.rs:2795:60: replace < with <= in content_box
+src/backend.rs:2798:54: replace < with == in content_box
+src/backend.rs:2798:54: replace < with <= in content_box
+src/backend.rs:2819:23: replace + with - in render
+src/backend.rs:2819:23: replace + with * in render
+src/backend.rs:2820:23: replace + with - in render
+src/backend.rs:2820:23: replace + with * in render
+src/backend.rs:2821:23: replace + with - in render
+src/backend.rs:2821:23: replace + with * in render
+src/backend.rs:2822:23: replace + with - in render
+src/backend.rs:2822:23: replace + with * in render
+src/command.rs:411:30: replace match guard count > 0 with true in parse
+src/command.rs:411:36: replace > with >= in parse
+src/command.rs:558:19: replace > with >= in command_start
+src/command.rs:558:40: replace > with >= in command_start
+src/command.rs:613:21: replace match guard !argument.is_empty() with true in forced_command
+src/command.rs:700:50: replace > with >= in setting
+src/command.rs:727:22: replace < with <= in hint_chars
+src/command.rs:762:9: delete match arm (Some(""), Some(home)) in expand_home
+src/command.rs:763:37: replace match guard rest.starts_with('/') with true in expand_home
+src/complete.rs:73:26: replace match guard words_before == 0 with true in complete
+src/complete.rs:83:24: replace match guard words_before == 0 with true in complete
+src/complete.rs:83:24: replace match guard words_before == 0 with false in complete
+src/complete.rs:85:25: replace match guard words_before == 0 with true in complete
+src/complete.rs:85:25: replace match guard words_before == 0 with false in complete
+src/complete.rs:95:24: replace match guard words_before == 1 with true in complete
+src/complete.rs:83:37: replace == with != in complete
+src/complete.rs:85:38: replace == with != in complete
+src/complete.rs:100:13: delete match arm Some("recolor") in complete
+src/complete.rs:101:13: delete match arm Some("page-mode") in complete
+src/complete.rs:102:13: delete match arm Some("backdrop") in complete
+src/complete.rs:104:13: delete match arm Some("theme-dark" | "theme-light") in complete
+src/complete.rs:105:13: delete match arm Some("recolor-darkcolor" | "recolor-lightcolor") in complete
+src/complete.rs:203:37: replace match guard rest.is_empty() || rest.starts_with('/') with true in expand_home
+src/complete.rs:203:37: replace match guard rest.is_empty() || rest.starts_with('/') with false in expand_home
+src/complete.rs:203:53: replace || with && in expand_home
+src/config.rs:50:5: replace read -> Result<String, Unreadable> with Ok(String::new())
+src/config.rs:50:5: replace read -> Result<String, Unreadable> with Ok("xyzzy".into())
+src/config.rs:55:23: replace match guard error.kind() == std::io::ErrorKind::NotFound with true in read
+src/config.rs:55:23: replace match guard error.kind() == std::io::ErrorKind::NotFound with false in read
+src/config.rs:55:36: replace == with != in read
+src/config.rs:62:5: replace read_from -> Result<String, Unreadable> with Ok(String::new())
+src/config.rs:62:5: replace read_from -> Result<String, Unreadable> with Ok("xyzzy".into())
+src/config.rs:95:13: delete match arm ("paths", _) in parse
+src/config.rs:102:13: delete match arm ("settings" | "keys", _) in parse
+src/config.rs:193:17: replace != with == in keys
+src/config.rs:206:5: replace path -> Option<PathBuf> with None
+src/config.rs:206:5: replace path -> Option<PathBuf> with Some(Default::default())
+src/contents.rs:140:53: replace < with <= in rows
+src/contents.rs:140:79: replace * with + in rows
+src/contents.rs:167:33: replace || with && in contents_entry
+src/contents.rs:178:21: replace > with == in contents_entry
+src/contents.rs:178:21: replace > with >= in contents_entry
+src/contents.rs:204:45: replace && with || in from_contents_page
+src/contents.rs:247:49: replace && with || in from_contents_page
+src/contents.rs:247:30: delete ! in from_contents_page
+src/contents.rs:274:35: replace < with == in offset
+src/contents.rs:274:35: replace < with <= in offset
+src/contents.rs:296:17: replace && with || in offset
+src/contents.rs:314:59: replace / with % in indent_levels
+src/contents.rs:314:59: replace / with * in indent_levels
+src/contents.rs:332:47: replace * with + in Style::of
+src/contents.rs:332:47: replace * with / in Style::of
+src/contents.rs:361:9: replace || with && in wordless
+src/contents.rs:360:56: replace < with == in wordless
+src/contents.rs:360:56: replace < with <= in wordless
+src/contents.rs:442:24: replace > with >= in rank
+src/dirs.rs:13:5: replace config -> Option<PathBuf> with None
+src/dirs.rs:13:5: replace config -> Option<PathBuf> with Some(Default::default())
+src/dirs.rs:19:5: replace data -> Option<PathBuf> with None
+src/dirs.rs:19:5: replace data -> Option<PathBuf> with Some(Default::default())
+src/dirs.rs:24:5: replace pdvim -> Option<PathBuf> with None
+src/dirs.rs:24:5: replace pdvim -> Option<PathBuf> with Some(Default::default())
+src/flash.rs:65:9: replace Flash::typed -> String with String::new()
+src/flash.rs:65:9: replace Flash::typed -> String with "xyzzy".into()
+src/flash.rs:115:31: replace match guard only.label.chars().count() == 1 with true in Flash::feed
+src/flash.rs:146:60: replace && with || in Flash::search
+src/flash.rs:146:47: replace == with != in Flash::search
+src/fonts.rs:47:5: replace install with ()
+src/fonts.rs:73:55: replace || with && in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:73:35: replace && with || in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:73:38: delete ! in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:73:72: replace && with || in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:73:75: delete ! in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:74:10: delete ! in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:74:38: replace && with || in <impl FontLoader for SystemFonts>::load_font
+src/fonts.rs:78:9: replace <impl FontLoader for SystemFonts>::load_cjk_font -> Option<Font> with None
+src/fonts.rs:82:9: replace <impl FontLoader for SystemFonts>::load_fallback_font -> Option<Font> with None
+src/fonts.rs:90:9: replace SystemFonts::first_of -> Option<Font> with None
+src/fonts.rs:114:9: delete match arm (BOPOMOFO, _) |(HAN, TRADITIONAL_CHINESE) in cjk_ordering
+src/fonts.rs:124:5: replace cjk_families -> [&'static str; 6] with [""; 6]
+src/fonts.rs:124:5: replace cjk_families -> [&'static str; 6] with ["xyzzy"; 6]
+src/fonts.rs:168:5: replace find -> Option<Found> with None
+src/help.rs:347:25: replace || with && in mentions
+src/help.rs:358:8: delete ! in section
+src/hints.rs:217:21: delete match arm [] in Hints<T>::narrow
+src/hints.rs:223:17: delete match arm Key::ShiftSpace in Hints<T>::narrow
+src/history.rs:40:13: delete match arm 2 in Fit::from_code
+src/history.rs:441:5: replace now -> i64 with 0
+src/history.rs:441:5: replace now -> i64 with 1
+src/history.rs:441:5: replace now -> i64 with -1
+src/history.rs:450:5: replace data_directory -> Option<PathBuf> with None
+src/history.rs:450:5: replace data_directory -> Option<PathBuf> with Some(Default::default())
+src/input.rs:435:31: replace == with != in Binding::action
+src/manual.rs:47:37: replace == with != in write
+src/manual.rs:93:21: replace match guard line.trim().is_empty() with false in html
+src/manual.rs:140:13: delete match arm "RS" in Page::request
+src/manual.rs:144:13: delete match arm "RE" in Page::request
+src/manual.rs:159:13: delete match arm "br" in Page::request
+src/manual.rs:139:28: replace match guard self.unfilled with true in Page::request
+src/manual.rs:314:21: delete match arm "ga" in inline
+src/manual.rs:315:21: delete match arm "ti" in inline
+src/manual.rs:316:21: delete match arm "en" in inline
+src/manual.rs:317:21: delete match arm "em" in inline
+src/manual.rs:318:21: delete match arm "dq" in inline
+src/manual.rs:319:21: delete match arm "lq" in inline
+src/manual.rs:320:21: delete match arm "rq" in inline
+src/manual.rs:321:21: delete match arm "bu" in inline
+src/manual.rs:322:21: delete match arm "co" in inline
+src/manual.rs:323:21: delete match arm "ha" in inline
+src/manual.rs:324:21: delete match arm "rs" in inline
+src/markings.rs:59:18: replace < with <= in touching
+src/markings.rs:60:27: replace < with <= in touching
+src/markings.rs:61:24: replace < with <= in touching
+src/markings.rs:62:26: replace < with <= in touching
+src/markings.rs:87:50: replace < with <= in at
+src/markings.rs:87:86: replace < with <= in at
+src/markings.rs:161:9: replace List::get -> Option<&Marking> with None
+src/markings.rs:165:9: replace List::len -> usize with 0
+src/markings.rs:165:9: replace List::len -> usize with 1
+src/notes.rs:128:15: replace > with >= in escaped
+src/outline.rs:194:50: delete ! in Outline::act
+src/outline.rs:253:17: replace < with <= in Outline::first
+src/outline.rs:337:20: replace > with >= in step
+src/outline.rs:339:20: replace < with <= in step
+src/overview.rs:67:9: replace Overview::typed -> String with String::new()
+src/overview.rs:67:9: replace Overview::typed -> String with "xyzzy".into()
+src/overview.rs:90:16: replace < with <= in Overview::top_row
+src/paths.rs:98:9: replace Settings::apply -> Option<usize> with None
+src/paths.rs:98:9: replace Settings::apply -> Option<usize> with Some(0)
+src/paths.rs:98:9: replace Settings::apply -> Option<usize> with Some(1)
+src/picker.rs:99:9: replace Picker<T>::select with ()
+src/picker.rs:99:18: replace < with == in Picker<T>::select
+src/picker.rs:99:18: replace < with > in Picker<T>::select
+src/picker.rs:99:18: replace < with <= in Picker<T>::select
+src/picker.rs:141:21: delete match arm Key::ShiftSpace in Picker<T>::feed
+src/reader.rs:65:13: delete match arm "single" in PageMode::from_name
+src/reader.rs:99:67: replace < with <= in Place::near
+src/reader.rs:216:9: replace Reader::extent -> f32 with 0.0
+src/reader.rs:216:9: replace Reader::extent -> f32 with 1.0
+src/reader.rs:310:32: replace > with >= in Reader::scroll_by
+src/reader.rs:312:28: replace < with <= in Reader::scroll_by
+src/reader.rs:318:38: replace < with <= in Reader::scroll_by
+src/reader.rs:329:9: replace Reader::scroll_screens with ()
+src/reader.rs:330:29: replace * with + in Reader::scroll_screens
+src/reader.rs:330:29: replace * with / in Reader::scroll_screens
+src/reader.rs:331:49: replace * with + in Reader::scroll_screens
+src/reader.rs:331:49: replace * with / in Reader::scroll_screens
+src/reader.rs:331:38: replace - with + in Reader::scroll_screens
+src/reader.rs:331:38: replace - with / in Reader::scroll_screens
+src/reader.rs:387:29: replace - with + in Reader::shown_band
+src/reader.rs:424:9: replace Reader::page_size -> Option<PageSize> with None
+src/reader.rs:431:38: replace - with + in Reader::place
+src/reader.rs:432:23: replace > with >= in Reader::place
+src/reader.rs:433:26: replace - with / in Reader::place
+src/reader.rs:521:35: replace - with + in Reader::area_on_screen
+src/reader.rs:521:35: replace - with / in Reader::area_on_screen
+src/reader.rs:522:37: replace - with + in Reader::area_on_screen
+src/reader.rs:522:37: replace - with / in Reader::area_on_screen
+src/reader.rs:541:55: replace && with || in Reader::spot_on_page
+src/reader.rs:547:64: replace / with * in Reader::spot_on_page
+src/reader.rs:547:37: replace + with - in Reader::spot_on_page
+src/reader.rs:548:61: replace / with * in Reader::spot_on_page
+src/reader.rs:552:35: replace - with + in Reader::spot_on_page
+src/reader.rs:552:35: replace - with / in Reader::spot_on_page
+src/reader.rs:553:37: replace - with + in Reader::spot_on_page
+src/reader.rs:553:37: replace - with / in Reader::spot_on_page
+src/reader.rs:558:65: replace + with - in Reader::spot_on_page
+src/reader.rs:558:65: replace + with * in Reader::spot_on_page
+src/reader.rs:558:82: replace + with - in Reader::spot_on_page
+src/reader.rs:558:82: replace + with * in Reader::spot_on_page
+src/reader.rs:567:30: replace && with || in Reader::reveal
+src/reader.rs:574:26: replace < with == in Reader::reveal
+src/reader.rs:574:26: replace < with > in Reader::reveal
+src/reader.rs:574:26: replace < with <= in Reader::reveal
+src/reader.rs:574:52: replace > with >= in Reader::reveal
+src/reader.rs:578:33: replace || with && in Reader::reveal
+src/reader.rs:578:27: replace < with == in Reader::reveal
+src/reader.rs:578:27: replace < with > in Reader::reveal
+src/reader.rs:578:27: replace < with <= in Reader::reveal
+src/reader.rs:578:52: replace > with == in Reader::reveal
+src/reader.rs:578:52: replace > with < in Reader::reveal
+src/reader.rs:578:52: replace > with >= in Reader::reveal
+src/reader.rs:580:20: replace += with -= in Reader::reveal
+src/reader.rs:580:20: replace += with *= in Reader::reveal
+src/reader.rs:580:46: replace / with % in Reader::reveal
+src/reader.rs:580:46: replace / with * in Reader::reveal
+src/reader.rs:580:31: replace - with + in Reader::reveal
+src/reader.rs:580:31: replace - with / in Reader::reveal
+src/reader.rs:580:39: replace / with % in Reader::reveal
+src/reader.rs:580:39: replace / with * in Reader::reveal
+src/reader.rs:606:25: replace *= with /= in Reader::lay_out
+src/reader.rs:631:25: replace && with || in Reader::refit
+src/reader.rs:640:71: replace && with || in Reader::refit
+src/reader.rs:640:80: replace > with >= in Reader::refit
+src/reader.rs:651:31: replace + with - in Reader::set_zoom
+src/reader.rs:651:31: replace + with * in Reader::set_zoom
+src/reader.rs:651:39: replace / with % in Reader::set_zoom
+src/reader.rs:651:46: replace * with + in Reader::set_zoom
+src/reader.rs:652:27: replace - with / in Reader::set_zoom
+src/reader.rs:652:35: replace / with * in Reader::set_zoom
+src/reader.rs:652:42: replace * with / in Reader::set_zoom
+src/reader.rs:655:47: replace * with / in Reader::set_zoom
+src/shell.rs:42:34: replace * with +
+src/shell.rs:103:21: replace match guard characters.peek() == Some(&'%') with true in expand
+src/shell.rs:131:5: replace quote -> String with String::new()
+src/shell.rs:131:5: replace quote -> String with "xyzzy".into()
+src/visual.rs:231:83: replace != with == in Visual::select_object
+src/visual.rs:244:76: replace == with != in Visual::search
+src/visual.rs:275:27: replace match guard last > self.cursor with true in Visual::sentences
+src/visual.rs:275:32: replace > with >= in Visual::sentences
+src/visual.rs:284:25: delete field index from struct Spot expression in Visual::sentences
+src/visual.rs:308:32: replace match guard moved != self.cursor with true in Visual::words
+src/visual.rs:331:21: delete field index from struct Spot expression in Visual::words
+src/visual.rs:392:9: replace Visual::typed -> String with String::new()
+src/visual.rs:392:9: replace Visual::typed -> String with "xyzzy".into()
+src/visual.rs:501:13: delete match arm Binding::Underline in Visual::act_on_figure
+src/visual.rs:502:13: delete match arm Binding::StrikeOut in Visual::act_on_figure
+src/visual.rs:503:13: delete match arm Binding::Squiggly in Visual::act_on_figure
+src/visual.rs:506:13: delete match arm Binding::Leave in Visual::act_on_figure
+src/visual.rs:507:13: delete match arm Binding::Figure in Visual::act_on_figure
+src/visual.rs:509:13: delete match arm Binding::OtherEnd | Binding::SearchSelection | Binding::SearchSelectionBack in Visual::act_on_figure
+src/visual.rs:638:29: replace && with || in Visual::paragraphs
+src/visual.rs:671:13: delete match arm Binding::Left in Visual::horizontal
+src/visual.rs:674:37: delete field index from struct Spot expression in Visual::horizontal
+src/visual.rs:737:29: replace - with / in Visual::vertical
+src/visual.rs:760:57: replace - with / in Visual::vertical
+src/visual.rs:760:74: replace - with / in Visual::vertical
+src/visual.rs:984:39: replace && with || in every_sentence_start
+src/visual.rs:1004:36: replace < with <= in stops_short
+src/visual.rs:1006:24: replace - with / in stops_short
+src/visual.rs:1026:29: replace - with + in stops_short
+src/visual.rs:1027:16: replace > with >= in stops_short
+src/visual.rs:1027:36: replace > with >= in stops_short
+src/visual.rs:1027:50: replace - with + in stops_short
+src/visual.rs:1046:30: replace > with >= in paragraph_starts
+src/visual.rs:1049:39: replace / with % in paragraph_starts
+src/visual.rs:1070:38: replace - with + in paragraph_starts
+src/visual.rs:1071:49: replace < with <= in paragraph_starts
+src/visual.rs:1073:66: replace > with >= in paragraph_starts
+src/visual.rs:1073:74: replace * with + in paragraph_starts
+src/visual.rs:1075:34: replace > with >= in paragraph_starts
+src/visual.rs:1075:47: replace + with * in paragraph_starts
+src/visual.rs:1076:51: replace > with >= in paragraph_starts
+src/visual.rs:1076:64: replace + with - in paragraph_starts
+src/visual.rs:1076:64: replace + with * in paragraph_starts
+src/visual.rs:1097:38: replace - with + in rows
+src/visual.rs:1097:66: replace - with + in rows
+src/visual.rs:1098:24: replace > with >= in rows
+src/visual.rs:1198:17: replace < with == in spot_at
+src/visual.rs:1198:17: replace < with <= in spot_at
+src/visual.rs:1200:24: replace > with >= in spot_at
+src/visual.rs:1201:18: replace - with + in spot_at
+src/visual.rs:1215:30: replace < with <= in spot_at
+src/visual.rs:1234:22: replace - with + in spot_near
+src/visual.rs:1234:22: replace - with / in spot_near
+src/visual.rs:1234:58: replace - with + in spot_near
+src/visual.rs:1234:58: replace - with / in spot_near
+src/visual.rs:1256:25: replace || with && in word_at
+src/visual.rs:1349:40: replace && with || in kinds_differ
+src/visual.rs:1349:20: replace || with && in kinds_differ
+src/visual.rs:1349:47: replace != with == in kinds_differ
+src/visual.rs:1390:12: delete field index from struct Spot expression in with_marks
+src/visual.rs:1412:37: replace < with <= in next
+src/visual.rs:1510:10: replace < with <= in ends_short
+src/visual.rs:1510:19: replace - with + in ends_short
+src/visual.rs:1549:15: replace > with == in sentence_end
+src/visual.rs:1549:15: replace > with < in sentence_end
+src/visual.rs:1549:15: replace > with >= in sentence_end
+src/app/bars.rs:54:9: replace App::bar_wanted -> bool with true
+src/app/bars.rs:54:9: replace App::bar_wanted -> bool with false
+src/app/bars.rs:57:13: replace || with && in App::bar_wanted
+src/app/bars.rs:56:13: replace || with && in App::bar_wanted
+src/app/bars.rs:55:13: replace || with && in App::bar_wanted
+src/app/bars.rs:54:9: delete ! in App::bar_wanted
+src/app/bars.rs:56:16: delete ! in App::bar_wanted
+src/app/bars.rs:57:28: replace != with == in App::bar_wanted
+src/app/copy.rs:31:43: replace * with + in App::export
+src/app/copy.rs:31:43: replace * with / in App::export
+src/app/flash.rs:50:17: delete match arm Key::ShiftSpace in App::on_flash_key
+src/app/flash.rs:109:5: replace draw with ()
+src/app/flash.rs:113:17: delete field index from struct Spot expression in draw
+src/app/flash.rs:126:16: delete ! in draw
+src/app/flash.rs:130:32: replace + with - in draw
+src/app/flash.rs:130:32: replace + with * in draw
+src/app/flash.rs:130:81: replace / with % in draw
+src/app/flash.rs:130:81: replace / with * in draw
+src/app/flash.rs:130:58: replace - with + in draw
+src/app/flash.rs:130:58: replace - with / in draw
+src/app/flash.rs:130:47: replace - with + in draw
+src/app/flash.rs:130:47: replace - with / in draw
+src/app/forms.rs:216:25: replace > with == in edit_text
+src/app/forms.rs:216:25: replace > with < in edit_text
+src/app/forms.rs:216:25: replace > with >= in edit_text
+src/app/forms.rs:216:45: replace == with != in edit_text
+src/app/forms.rs:219:25: replace > with >= in edit_text
+src/app/forms.rs:236:21: delete match arm Key::ShiftSpace in edit_text
+src/app/forms.rs:241:21: delete match arm Key::Right in edit_text
+src/app/forms.rs:292:21: delete match arm Key::ShiftSpace in pick
+src/app/forms.rs:312:43: replace match guard field.value == *on with true in App::fill_field
+src/app/forms.rs:312:43: replace match guard field.value == *on with false in App::fill_field
+src/app/forms.rs:313:40: replace match guard field.value == *on with true in App::fill_field
+src/app/forms.rs:313:40: replace match guard field.value == *on with false in App::fill_field
+src/app/forms.rs:312:55: replace == with != in App::fill_field
+src/app/forms.rs:313:52: replace == with != in App::fill_field
+src/app/forms.rs:410:69: replace match guard field.value != *on with true in App::toggle_focused
+src/app/forms.rs:489:32: replace match guard self.document().is_some_and(|document| document.id == id) with true in App::on_fields
+src/app/forms.rs:498:9: replace App::paste_into_field -> bool with true
+src/app/forms.rs:498:9: replace App::paste_into_field -> bool with false
+src/app/forms.rs:507:9: replace App::field_status -> Option<String> with None
+src/app/forms.rs:507:9: replace App::field_status -> Option<String> with Some(String::new())
+src/app/forms.rs:507:9: replace App::field_status -> Option<String> with Some("xyzzy".into())
+src/app/forms.rs:547:83: replace > with == in field_index
+src/app/forms.rs:547:83: replace > with < in field_index
+src/app/forms.rs:547:83: replace > with >= in field_index
+src/app/forms.rs:554:81: replace < with == in field_index
+src/app/forms.rs:554:81: replace < with > in field_index
+src/app/forms.rs:554:81: replace < with <= in field_index
+src/app/forms.rs:578:5: replace draw with ()
+src/app/forms.rs:578:20: replace != with == in draw
+src/app/forms.rs:592:20: replace == with != in draw
+src/app/forms.rs:599:30: replace * with + in draw
+src/app/forms.rs:599:30: replace * with / in draw
+src/app/forms.rs:601:22: replace * with + in draw
+src/app/forms.rs:601:22: replace * with / in draw
+src/app/forms.rs:602:21: replace * with + in draw
+src/app/forms.rs:602:21: replace * with / in draw
+src/app/forms.rs:605:36: replace / with % in draw
+src/app/forms.rs:605:36: replace / with * in draw
+src/app/forms.rs:605:23: replace - with + in draw
+src/app/forms.rs:605:23: replace - with / in draw
+src/app/forms.rs:605:29: replace * with + in draw
+src/app/forms.rs:605:29: replace * with / in draw
+src/app/forms.rs:619:26: replace + with - in draw
+src/app/forms.rs:619:26: replace + with * in draw
+src/app/forms.rs:619:41: replace / with % in draw
+src/app/forms.rs:619:41: replace / with * in draw
+src/app/forms.rs:623:28: replace + with - in draw
+src/app/forms.rs:623:28: replace + with * in draw
+src/app/forms.rs:629:34: replace + with - in draw
+src/app/forms.rs:629:34: replace + with * in draw
+src/app/forms.rs:629:28: replace + with - in draw
+src/app/forms.rs:629:28: replace + with * in draw
+src/app/forms.rs:629:42: replace * with + in draw
+src/app/forms.rs:629:59: replace - with + in draw
+src/app/forms.rs:629:59: replace - with / in draw
+src/app/forms.rs:629:66: replace * with + in draw
+src/app/forms.rs:629:66: replace * with / in draw
+src/app/forms.rs:630:29: replace * with + in draw
+src/app/forms.rs:630:29: replace * with / in draw
+src/app/forms.rs:652:5: replace draw_list with ()
+src/app/forms.rs:652:21: replace * with + in draw_list
+src/app/forms.rs:652:21: replace * with / in draw_list
+src/app/forms.rs:654:22: replace * with + in draw_list
+src/app/forms.rs:654:22: replace * with / in draw_list
+src/app/forms.rs:655:50: replace <= with > in draw_list
+src/app/forms.rs:655:41: replace + with - in draw_list
+src/app/forms.rs:655:41: replace + with * in draw_list
+src/app/forms.rs:655:26: replace + with - in draw_list
+src/app/forms.rs:655:26: replace + with * in draw_list
+src/app/forms.rs:656:17: replace + with - in draw_list
+src/app/forms.rs:656:17: replace + with * in draw_list
+src/app/forms.rs:658:18: replace - with + in draw_list
+src/app/forms.rs:658:18: replace - with / in draw_list
+src/app/forms.rs:667:21: replace * with + in draw_list
+src/app/forms.rs:667:21: replace * with / in draw_list
+src/app/forms.rs:672:31: replace + with - in draw_list
+src/app/forms.rs:672:31: replace + with * in draw_list
+src/app/forms.rs:672:42: replace + with - in draw_list
+src/app/forms.rs:672:42: replace + with * in draw_list
+src/app/forms.rs:672:48: replace / with % in draw_list
+src/app/forms.rs:672:48: replace / with * in draw_list
+src/app/forms.rs:679:21: replace + with - in draw_list
+src/app/forms.rs:679:21: replace + with * in draw_list
+src/app/forms.rs:679:27: replace * with + in draw_list
+src/app/forms.rs:680:19: replace == with != in draw_list
+src/app/forms.rs:690:31: replace + with - in draw_list
+src/app/forms.rs:690:31: replace + with * in draw_list
+src/app/forms.rs:690:40: replace + with - in draw_list
+src/app/forms.rs:690:40: replace + with * in draw_list
+src/app/forms.rs:690:46: replace / with % in draw_list
+src/app/forms.rs:690:46: replace / with * in draw_list
+src/app/forms.rs:707:5: replace write with ()
+src/app/forms.rs:708:9: delete field content from struct canvas::Text expression in write
+src/app/forms.rs:709:9: delete field position from struct canvas::Text expression in write
+src/app/forms.rs:710:9: delete field color from struct canvas::Text expression in write
+src/app/forms.rs:711:9: delete field size from struct canvas::Text expression in write
+src/app/forms.rs:712:9: delete field font from struct canvas::Text expression in write
+src/app/forms.rs:713:9: delete field align_x from struct canvas::Text expression in write
+src/app/forms.rs:714:9: delete field align_y from struct canvas::Text expression in write
+src/app/forms.rs:739:5: replace filled -> String with String::new()
+src/app/forms.rs:739:5: replace filled -> String with "xyzzy".into()
+src/app/incsearch.rs:72:9: replace App::preview_for -> Option<&[Hit]> with None
+src/app/incsearch.rs:72:9: replace App::preview_for -> Option<&[Hit]> with Some(Vec::leak(Vec::new()))
+src/app/incsearch.rs:73:36: replace && with || in App::preview_for
+src/app/incsearch.rs:73:21: replace == with != in App::preview_for
+src/app/incsearch.rs:73:59: replace == with != in App::preview_for
+src/app/incsearch.rs:80:5: replace draw with ()
+src/app/info.rs:23:9: replace Document::name -> String with "xyzzy".into()
+src/app/info.rs:37:9: replace Document::label -> Option<&str> with None
+src/app/info.rs:46:9: replace Document::page_position -> String with String::new()
+src/app/info.rs:46:9: replace Document::page_position -> String with "xyzzy".into()
+src/app/info.rs:50:28: replace match guard !label.is_empty() && *label != page.saturating_add(1).to_string() with true in Document::page_position
+src/app/info.rs:50:28: replace match guard !label.is_empty() && *label != page.saturating_add(1).to_string() with false in Document::page_position
+src/app/info.rs:50:46: replace && with || in Document::page_position
+src/app/info.rs:50:28: delete ! in Document::page_position
+src/app/info.rs:50:56: replace != with == in Document::page_position
+src/app/info.rs:59:9: replace Document::facts -> Vec<(&'static str, String)> with vec![]
+src/app/info.rs:59:9: replace Document::facts -> Vec<(&'static str, String)> with vec![("", String::new())]
+src/app/info.rs:59:9: replace Document::facts -> Vec<(&'static str, String)> with vec![("", "xyzzy".into())]
+src/app/info.rs:59:9: replace Document::facts -> Vec<(&'static str, String)> with vec![("xyzzy", String::new())]
+src/app/info.rs:59:9: replace Document::facts -> Vec<(&'static str, String)> with vec![("xyzzy", "xyzzy".into())]
+src/app/info.rs:92:9: replace App::go_to_label with ()
+src/app/info.rs:103:9: replace App::show_info with ()
+src/app/info.rs:179:9: delete field weight from struct Font expression in panel
+src/app/links.rs:83:19: replace && with || in App::on_links
+src/app/links.rs:114:28: replace && with || in App::on_figures
+src/app/links.rs:114:19: replace && with || in App::on_figures
+src/app/links.rs:145:40: replace == with != in App::show_hints
+src/app/links.rs:151:76: replace && with || in App::show_hints
+src/app/links.rs:151:55: replace && with || in App::show_hints
+src/app/links.rs:151:34: replace && with || in App::show_hints
+src/app/links.rs:151:28: replace > with >= in App::show_hints
+src/app/links.rs:151:47: replace < with <= in App::show_hints
+src/app/links.rs:151:70: replace > with >= in App::show_hints
+src/app/links.rs:151:88: replace < with <= in App::show_hints
+src/app/links.rs:181:47: replace || with && in App::show_hints
+src/app/links.rs:181:50: delete ! in App::show_hints
+src/app/links.rs:221:9: replace App::label_texts with ()
+src/app/links.rs:266:48: replace match guard self.link_goal == LinkGoal::SelectFigure with true in App::on_hint
+src/app/links.rs:329:30: replace - with + in App::copy_picture
+src/app/links.rs:329:30: replace - with / in App::copy_picture
+src/app/links.rs:330:28: replace - with + in App::copy_picture
+src/app/links.rs:330:28: replace - with / in App::copy_picture
+src/app/links.rs:331:31: replace + with - in App::copy_picture
+src/app/links.rs:331:31: replace + with * in App::copy_picture
+src/app/links.rs:332:33: replace + with - in App::copy_picture
+src/app/links.rs:332:33: replace + with * in App::copy_picture
+src/app/links.rs:336:44: replace * with + in App::copy_picture
+src/app/links.rs:336:44: replace * with / in App::copy_picture
+src/app/links.rs:386:42: replace > with == in App::open_beside
+src/app/links.rs:386:42: replace > with < in App::open_beside
+src/app/links.rs:386:42: replace > with >= in App::open_beside
+src/app/links.rs:386:71: replace / with % in App::open_beside
+src/app/links.rs:386:71: replace / with * in App::open_beside
+src/app/links.rs:400:5: replace link_text -> String with String::new()
+src/app/links.rs:400:5: replace link_text -> String with "xyzzy".into()
+src/app/markings.rs:64:9: replace Edit::noun -> String with String::new()
+src/app/markings.rs:64:9: replace Edit::noun -> String with "xyzzy".into()
+src/app/markings.rs:130:13: delete match arm (_, Step::Undo, Self::Marked{annotations, ..}) in Edit::gone
+src/app/markings.rs:302:26: replace > with < in App::step_marking
+src/app/markings.rs:357:9: replace App::picked_note -> Option<&str> with None
+src/app/markings.rs:357:9: replace App::picked_note -> Option<&str> with Some("")
+src/app/markings.rs:382:9: replace App::marking_at_cursor -> Option<Marking> with None
+src/app/markings.rs:389:9: replace App::note_at_cursor -> Option<String> with None
+src/app/markings.rs:398:9: replace App::selection_marked -> bool with false
+src/app/markings.rs:403:13: replace || with && in App::selection_marked
+src/app/markings.rs:402:9: delete ! in App::selection_marked
+src/app/markings.rs:408:9: replace App::markings_in_view -> Vec<Marking> with vec![]
+src/app/markings.rs:423:9: replace App::label_markings with ()
+src/app/markings.rs:440:9: replace App::on_marking_hint with ()
+src/app/markings.rs:452:9: replace App::pick_marking with ()
+src/app/markings.rs:457:45: replace == with != in App::pick_marking
+src/app/markings.rs:467:36: replace == with != in App::yank_marking
+src/app/markings.rs:567:21: delete match arm (Some(marking), Some(document)) in App::on_marking_list
+src/app/markings.rs:612:43: replace - with / in App::add_note
+src/app/markings.rs:612:55: replace / with % in App::add_note
+src/app/markings.rs:612:55: replace / with * in App::add_note
+src/app/markings.rs:626:65: replace + with - in App::add_note
+src/app/markings.rs:626:65: replace + with * in App::add_note
+src/app/markings.rs:626:79: replace / with % in App::add_note
+src/app/markings.rs:626:79: replace / with * in App::add_note
+src/app/markings.rs:871:49: replace == with != in App::on_edited
+src/app/markings.rs:925:5: replace describe -> String with String::new()
+src/app/markings.rs:925:5: replace describe -> String with "xyzzy".into()
+src/app/markings.rs:985:5: replace draw_current with ()
+src/app/markings.rs:990:46: replace == with != in draw_current
+src/app/markings.rs:1025:51: replace == with != in list
+src/app/markings.rs:1067:9: delete field weight from struct Font expression in list
+src/app/matches.rs:121:60: replace - with / in line_around
+src/app/matches.rs:136:29: replace > with >= in line_around
+src/app/mode.rs:50:9: replace Mode::name -> &'static str with ""
+src/app/mode.rs:50:9: replace Mode::name -> &'static str with "xyzzy"
+src/app/overview.rs:77:9: replace App::overview_shape -> (u32, u32) with (1, 1)
+src/app/overview.rs:81:38: replace / with % in App::overview_shape
+src/app/overview.rs:81:54: replace + with - in App::overview_shape
+src/app/overview.rs:81:54: replace + with * in App::overview_shape
+src/app/overview.rs:81:46: replace + with - in App::overview_shape
+src/app/overview.rs:92:9: replace App::small_size -> (f32, f32) with (0.0, -1.0)
+src/app/overview.rs:92:9: replace App::small_size -> (f32, f32) with (1.0, 0.0)
+src/app/overview.rs:92:9: replace App::small_size -> (f32, f32) with (1.0, 1.0)
+src/app/overview.rs:106:21: replace > with >= in App::small_size
+src/app/overview.rs:106:41: replace / with % in App::small_size
+src/app/overview.rs:106:41: replace / with * in App::small_size
+src/app/overview.rs:108:23: replace * with + in App::small_size
+src/app/overview.rs:108:23: replace * with / in App::small_size
+src/app/overview.rs:221:9: replace App::overview_grid -> Option<Element<'_, Message>> with None
+src/app/overview.rs:231:41: replace == with != in App::overview_grid
+src/app/overview.rs:276:32: replace != with == in small_page
+src/app/paragraphs.rs:40:9: replace App::paragraphs_read -> bool with true
+src/app/paragraphs.rs:40:9: replace App::paragraphs_read -> bool with false
+src/app/pointer.rs:80:46: replace || with && in Mouse::panning
+src/app/pointer.rs:80:34: delete ! in Mouse::panning
+src/app/pointer.rs:104:13: replace || with && in App::close_panels
+src/app/pointer.rs:103:13: replace || with && in App::close_panels
+src/app/pointer.rs:128:70: replace < with <= in App::press
+src/app/pointer.rs:170:41: replace - with + in App::drag
+src/app/pointer.rs:170:41: replace - with / in App::drag
+src/app/pointer.rs:265:47: replace || with && in App::find_links
+src/app/pointer.rs:265:50: delete ! in App::find_links
+src/app/reflow.rs:27:24: replace * with + in App::flow
+src/app/reflow.rs:27:24: replace * with / in App::flow
+src/app/reflow.rs:27:35: replace - with + in App::flow
+src/app/reflow.rs:27:35: replace - with / in App::flow
+src/app/reflow.rs:28:46: replace / with % in App::flow
+src/app/reflow.rs:28:46: replace / with * in App::flow
+src/app/reflow.rs:28:38: replace - with + in App::flow
+src/app/reflow.rs:28:38: replace - with / in App::flow
+src/app/reflow.rs:65:27: replace == with != in App::set_columns
+src/app/reflow.rs:90:12: delete ! in App::set_page_mode
+src/app/reflow.rs:122:13: delete match arm Action::ZoomTo(percent) in App::zoom_book
+src/app/reflow.rs:122:77: replace / with % in App::zoom_book
+src/app/reflow.rs:122:77: replace / with * in App::zoom_book
+src/app/reflow.rs:122:55: replace * with + in App::zoom_book
+src/app/reflow.rs:122:55: replace * with / in App::zoom_book
+src/app/reflow.rs:170:9: replace App::starting_view -> Option<Result<Option<View>, history::Error>> with None
+src/app/reflow.rs:170:9: replace App::starting_view -> Option<Result<Option<View>, history::Error>> with Some(Ok(None))
+src/app/reflow.rs:174:54: replace && with || in App::starting_view
+src/app/reflow.rs:174:46: replace == with != in App::starting_view
+src/app/reflow.rs:207:51: replace || with && in refit
+src/app/reflow.rs:207:29: replace || with && in refit
+src/app/tabs.rs:126:31: replace || with && in App::move_tab
+src/app/tabs.rs:142:24: replace != with == in App::only_tab
+src/app/tabs.rs:146:20: replace > with < in App::only_tab
+src/app/tabs.rs:146:27: delete ! in App::only_tab
+src/app/tabs.rs:147:35: replace == with != in App::only_tab
+src/app/unlock.rs:33:9: replace App::password_prompt -> String with String::new()
+src/app/unlock.rs:33:9: replace App::password_prompt -> String with "xyzzy".into()
+src/app/unlock.rs:68:19: replace != with == in App::left_prompt
+src/app/unlock.rs:102:9: replace App::abandon_opening with ()
+src/app/unlock.rs:105:76: replace == with != in App::abandon_opening
+src/app/unlock.rs:112:32: replace && with || in App::abandon_opening
+src/app/unlock.rs:112:28: replace > with == in App::abandon_opening
+src/app/unlock.rs:112:28: replace > with < in App::abandon_opening
+src/app/unlock.rs:112:28: replace > with >= in App::abandon_opening
+src/app/unlock.rs:120:5: replace file_name -> String with String::new()
+src/app/unlock.rs:120:5: replace file_name -> String with "xyzzy".into()

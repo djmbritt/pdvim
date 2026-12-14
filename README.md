@@ -2,34 +2,29 @@
 
 # pdvim
 
-A PDF reader driven by vi keys. pdvim also opens EPUB and FB2 books, CBZ and CBT comics, XPS documents, SVG drawings and images. It renders pages with [MuPDF](https://mupdf.com/) and draws its window with [iced](https://iced.rs/).
+A PDF reader you drive with vi keys. You scroll with `j` and `k`, search with `/`, select text in visual mode, and save highlights with `:w`, without reaching for the mouse.
 
-![pdvim going to a chapter from the table of contents, highlighting a line, labelling links, searching as you type, showing two pages side by side and every page small, and changing the theme](docs/screenshots/demo.gif)
+![pdvim going to a chapter from the table of contents, highlighting a line, labeling links, searching as you type, showing two pages side by side and every page small, and changing the theme](docs/screenshots/demo.gif)
 
-- **Moves and searches like vim:**
-  - motions and counts, such as `j`, `12G`, `50%` and `}`;
-  - marks and a jump list;
-  - `/` with smartcase and matches highlighted as you type;
-  - `.` to repeat the last command line.
+pdvim runs on Linux, macOS, and Windows. Besides PDFs it opens EPUB and FB2 books, CBZ and CBT comics, XPS documents, SVG drawings and images. It renders pages with [MuPDF](https://mupdf.com/) and draws its window with [iced](https://iced.rs/).
+
+## What it does
+
+- **Moves like vim.** Motions take counts, as in `3j`, `12G` and `50%`. There are marks, a jump list behind `Ctrl-o` and `Ctrl-i`, and `.` to repeat the last command line.
+- **Searches like vim.** `/` and `?` highlight matches as you type and follow smartcase. `g/` lists every match in the document.
 - **Needs no mouse.** `f` labels every link and form field in view, and typing a label follows the link or fills in the field. A click and a drag work too.
-- **Selects text like vim.** `v` starts at a labeled line, and motions and text objects such as `w`, `iw`, `is` and `ip` grow the selection. `I` picks a picture or figure instead.
-- **Copies clean text.** It joins the lines of a paragraph, mends words hyphenated across lines, and leaves a blank line between paragraphs. Pictures copy as images.
-- **Saves standard annotations.** Highlights, underlines, strike-outs, squiggles, and notes go into the PDF with `:w`, so other readers show them. `u` undoes them.
+- **Selects text from the keyboard.** `v` labels each line, and typing a label starts a selection there. Motions and text objects such as `w`, `iw`, `is` and `ip` grow it. `I` picks a picture or figure instead.
+- **Copies clean text.** `y` joins the lines of a paragraph, mends words hyphenated across lines, and leaves a blank line between paragraphs. Pictures copy as images.
+- **Saves standard annotations.** Highlights, underlines, strike-outs, squiggles, and notes go into the PDF with `:w`, so other readers show them. `u` undoes them, and `:export notes.md` writes them out as Markdown.
+- **Finds its way around a document.** `Tab` shows the table of contents, guessed from the text when a PDF has none. `]]` and `[[` move between chapters, `go` shows every page small, and `:goto xii` goes to a printed page number.
 - **Reads well at night.** It recolors pages to match a dark theme, follows the system's light or dark setting, and can trim blank margins. The four [Catppuccin](https://catppuccin.com) flavors are built in.
-- **Finds its way around:**
-  - a table of contents, guessed from the text when a PDF has none;
-  - `]]` and `[[` to move between chapters;
-  - a grid of every page;
-  - printed page numbers such as `xii`.
-- **Also has:**
-  - tabs and sessions;
-  - a list of recent documents, each reopened where you stopped;
-  - password-protected PDFs and fillable forms;
-  - `:!` shell commands, `:export` of a page to PNG or SVG, and of the highlights and notes to Markdown;
-  - the manual inside it, with `:man`.
+- **Remembers where you were.** Every document reopens at the page and zoom you left it at. Tabs, sessions, and a list of recent documents are built in.
+- **Is yours to change.** One TOML file rebinds any key in any mode, sets options for the documents under a path, and binds keys to shell commands that are told the file, the page and the selection.
+
+It also opens password-protected PDFs, fills in forms, and carries its own manual, shown with `:man`.
 
 <details>
-<summary>More screenshots</summary>
+<summary>Screenshots</summary>
 
 The first page of Alice's Adventures in Wonderland, with two tabs open:
 
@@ -96,28 +91,45 @@ pdvim paper.pdf book.epub   # each file opens in a tab of its own
 pdvim                       # pick from the documents you read last
 ```
 
-These are the keys to start with. `:help` lists every key bound right now, and `:help visual` or `:apropos zoom` narrows the list down.
+The box at the left of the status bar names the mode you are in, and the bar lists the keys you can press next. `:help` lists every key bound right now, and `:help visual` or `:apropos zoom` narrows the list down.
 
-| Key                                         | Action                                                                 |
-| ------------------------------------------- | ---------------------------------------------------------------------- |
-| `j` `k` `h` `l`, `Ctrl-d` `Ctrl-u`, `Space` | Scroll, by a step, half a screen, or a screen                          |
-| `J` / `K`                                   | Next / previous page                                                   |
-| `gg` / `G`, `12G`, `50%`                    | First / last page, page 12, halfway through                            |
-| `}` / `{`, `]]` / `[[`                      | Next / previous paragraph or chapter                                   |
-| `ma`, `` `a ``, `Ctrl-o` / `Ctrl-i`         | Set a mark and go to it, go back / forward through jumps               |
-| `Tab`, `go`                                 | Table of contents, every page small                                    |
-| `+` / `-`, `zw`, `zp`                       | Zoom in / out, fit the width, fit the page                             |
-| `R`, `t`, `zc`, `zm`                        | Recolor, trim margins, columns, page mode                              |
-| `/` / `?`, `n` / `N`, `g /`                 | Search, next / previous match, list every match                        |
-| `f`, `F`, `gi`                              | Follow a link or fill in a field, open in a new tab, first field       |
-| `v` / `V`, `s`                              | Select characters / lines from a label, or put a cursor at typed text  |
-| `y`, `yp`, `yi`                             | Copy the selection, the page's text, a picture                         |
-| `H` `U` `S` `W`, `n`                        | In visual mode: highlight, underline, strike out, squiggle; add a note |
-| `]h` / `[h`, `Shift-Tab`, `u` / `Ctrl-r`    | Next / previous marking, list them, undo / redo                        |
-| `gt` / `gT`, `b`, `o`                       | Next / previous tab, list tabs, recent documents                       |
-| `:`, `.`, `Esc`, `q`                        | Command line, repeat it, cancel, close the tab                         |
+### Keys
 
-As in vi, a count repeats a key: `3j` scrolls three steps. Markings stay out of the file until you save with `:w` or `Ctrl-s`. Until then the tab shows `[+]`, and pdvim asks before closing it. The box at the left of the status bar names the mode, and the bar lists the keys you can press next.
+These are the keys to start with. As in vi, a count repeats a key, so `3j` scrolls three steps.
+
+| Key                                         | Action                                                                |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| `j` `k` `h` `l`, `Ctrl-d` `Ctrl-u`, `Space` | Scroll, by a step, half a screen, or a screen                         |
+| `J` / `K`                                   | Next / previous page                                                  |
+| `gg` / `G`, `12G`, `50%`                    | First / last page, page 12, halfway through                           |
+| `}` / `{`, `]]` / `[[`                      | Next / previous paragraph or chapter                                  |
+| `ma`, `` `a ``, `Ctrl-o` / `Ctrl-i`         | Set a mark and go to it, go back / forward through jumps              |
+| `Tab`, `go`                                 | Table of contents, every page small                                   |
+| `+` / `-`, `zw`, `zp`                       | Zoom in / out, fit the width, fit the page                            |
+| `R`, `t`, `zc`, `zm`                        | Recolor, trim margins, columns, page mode                             |
+| `/` / `?`, `n` / `N`, `g/`                  | Search, next / previous match, list every match                       |
+| `f`, `F`, `gi`                              | Follow a link or fill in a field, open in a new tab, first field      |
+| `v` / `V`, `s`                              | Select characters / lines from a label, or put a cursor at typed text |
+| `y`, `yp`, `yi`                             | Copy the selection, the page's text, a picture                        |
+| `gt` / `gT`, `b`, `o`                       | Next / previous tab, list tabs, recent documents                      |
+| `:`, `.`, `Esc`, `q`                        | Command line, repeat it, cancel, close the tab                        |
+
+### Markings
+
+Select some text, then mark it:
+
+| Key                      | Action                                                   |
+| ------------------------ | -------------------------------------------------------- |
+| `H` `U` `S` `W`          | Highlight, underline, strike out, squiggle the selection |
+| `n`                      | Put a note beside the selection                          |
+| `]h` / `[h`, `Shift-Tab` | Next / previous marking, list them all                   |
+| `d`, `c`                 | Delete the marking you went to, change its note          |
+| `u` / `Ctrl-r`           | Undo / redo                                              |
+| `:w` or `Ctrl-s`         | Save the markings into the PDF                           |
+
+Markings stay out of the file until you save. Until then the tab shows `[+]`, and pdvim asks before closing it. `:set autosave` saves each one as you make it.
+
+### Commands
 
 | Command                                   | Action                                                             |
 | ----------------------------------------- | ------------------------------------------------------------------ |
@@ -131,9 +143,17 @@ As in vi, a count repeats a key: `3j` scrolls three steps. Markings stay out of 
 | `:info`, `:marks`, `:note {text}`         | Document details, marks, a note on the window                      |
 | `:help [topic]`, `:man [5]`               | The keys, the manual                                               |
 
-Every action can also be run by name, such as `:zoom-to 150`, and `;` separates commands on one line.
+`Tab` completes commands, settings and file paths. Every action can also be run by name, such as `:zoom-to 150`, and `;` separates commands on one line.
 
-Books have no pages of their own, so pdvim lays them out to fit the window in the type size set by `fontsize`, and the zoom keys change the type size. Search, copying, links, contents and visual mode work in every format with text. Markings, forms and `:w` work in PDFs only.
+### Books and other formats
+
+Books have no pages of their own, so pdvim lays them out to fit the window in the type size set by `fontsize`, and the zoom keys change the type size. Search, copying, links, contents and visual mode work in every format with text.
+
+### What it does not do
+
+- It cannot print.
+- Markings, forms and `:w` work in PDFs only.
+- It does no OCR, so a scan without text in it can be read but not searched or selected.
 
 ## Configuration
 
@@ -157,14 +177,13 @@ recolor = false
 trim = true
 ```
 
-Keys are written as characters or names, such as `j`, `space`, `pageup`, `ctrl+d` or `shift+tab`. A sequence is written with spaces between its keys, as in `"g g"`, and `leader` in one stands for the key the `leader` setting names, `\` unless you set another. A `[[paths]]` pattern without a `/` matches the file's name, and when several match, the last one wins. If an entry has a mistake, pdvim skips it and says so in the status bar.
+Keys are written as characters or names, such as `j`, `space`, `pageup`, `ctrl+d` or `shift+tab`. A sequence is written with spaces between its keys, as in `"g g"`. A `[[paths]]` pattern without a `/` matches the file's name, and when several match, the last one wins. If an entry has a mistake, pdvim skips it and says so in the status bar.
 
-|                 | Linux                                 | macOS                  | Windows                |
-| --------------- | ------------------------------------- | ---------------------- | ---------------------- |
-| Configuration   | `~/.config/pdvim/config.toml`         | `~/.config/pdvim`      | `%APPDATA%\pdvim`      |
-| Reading history | `~/.local/share/pdvim/history.sqlite` | `~/.local/share/pdvim` | `%LOCALAPPDATA%\pdvim` |
+### Scripts
 
-Your own keys can hand the document to scripts. A command run with `:!` finds where you are in its environment: `$PDVIM_FILE`, `$PDVIM_PAGE`, `$PDVIM_PAGES`, `$PDVIM_PAGE_LABEL`, `$PDVIM_TITLE`, `$PDVIM_SELECTION` (the text selected, or last selected) and `$PDVIM_SEARCH`. pdvim shows the last line the command prints:
+Your own keys can hand the document to scripts. A command run with `:!` finds where you are in its environment: `$PDVIM_FILE`, `$PDVIM_PAGE`, `$PDVIM_PAGES`, `$PDVIM_PAGE_LABEL`, `$PDVIM_TITLE`, `$PDVIM_SELECTION` (the text selected, or last selected) and `$PDVIM_SEARCH`. pdvim shows the last line the command prints.
+
+`leader` in a key sequence stands for the key the `leader` setting names, `\` unless you set another, so your bindings can start with a key of their own:
 
 ```toml
 [settings]
@@ -176,7 +195,18 @@ leader = ","
 "leader c" = ':!echo "$PDVIM_TITLE, p. $PDVIM_PAGE" | wl-copy'  # copy a citation
 ```
 
+### Where files are kept
+
+|                 | Linux                                 | macOS                  | Windows                |
+| --------------- | ------------------------------------- | ---------------------- | ---------------------- |
+| Configuration   | `~/.config/pdvim/config.toml`         | `~/.config/pdvim`      | `%APPDATA%\pdvim`      |
+| Reading history | `~/.local/share/pdvim/history.sqlite` | `~/.local/share/pdvim` | `%LOCALAPPDATA%\pdvim` |
+
 The history keeps each document's place, zoom and marks, your command history, and the tabs open when you last quit. The Flatpak keeps its history in `~/.var/app/io.github.djmbritt.pdvim`.
+
+## How it compares
+
+[docs/comparison.md](docs/comparison.md) measures pdvim against zathura, Okular and Evince on one laptop, in November 2026. pdvim used the least processor time to open every document tested, and the least memory on the long ones. A 1,908-page PDF was open and drawn in 0.39 s. Its install needs 19 system packages, against 225 to 447 for the others. The same page lists what the others do that pdvim does not.
 
 ## Developing
 

@@ -23,8 +23,8 @@ git worktree add ../pdvim-experiments experiments
 | --- | --- | --- |
 | Rune port, with its first reports | `exp/rune-port` | `eee8625` (code: `c14e670`) |
 | GPUI port, with its first reports | `exp/gpui-port` | `5edd595` (code: `240e738`) |
-| Pages drawn in pieces (012) | `exp/012` | `d7bef79` |
-| Search from the page in view (013) | `exp/013` | `2506f54` |
+| Pages drawn in pieces (012) | `exp/012` | `2c826d9` |
+| Search from the page in view (013) | `exp/013` | `80b97ba` |
 
 | # | Report | Question |
 | --- | --- | --- |

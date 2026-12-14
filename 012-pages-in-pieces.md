@@ -1,7 +1,7 @@
 # 012 — Drawing pages in pieces
 
 14 December 2026 · pdvim 0.2.27 · before: `5418747` (`main`) · after:
-`d7bef79` (`main`, tagged `exp/012`) · iced 0.14
+`2c826d9` (`main`, tagged `exp/012`) · iced 0.14
 
 ## Question
 
@@ -113,7 +113,7 @@ nothing in the lines changed.
 ## Start-up, changed afterwards
 
 This machine has NVIDIA's Vulkan driver installed and no NVIDIA card: the
-0.25 s it costs is spent learning that. `c824e81` has pdvim start itself over
+0.25 s it costs is spent learning that. `b0d6280` has pdvim start itself over
 with `VK_LOADER_DRIVERS_DISABLE=*nvidia*` when the kernel's `nvidia` module
 is not loaded, the driver is installed and no choice of drivers is set.
 13 runs each of the build before (`old`) and after (`new`), interleaved,

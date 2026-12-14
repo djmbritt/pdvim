@@ -1,7 +1,7 @@
 # 013 — Searching from the page in view
 
-14 December 2026 · pdvim 0.2.27 · before: `c824e81` (`main`) · after:
-`2506f54` (`main`, tagged `exp/013`)
+14 December 2026 · pdvim 0.2.27 · before: `b0d6280` (`main`) · after:
+`80b97ba` (`main`, tagged `exp/013`)
 
 ## Question
 

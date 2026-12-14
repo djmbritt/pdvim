@@ -1,0 +1,52 @@
+{"round":0,"needle":"the","from":0,"forward":true,"hits":13179,"one_pass_ms":688.54,"first_ms":0.61,"total_ms":657.22,"answers":16}
+{"round":0,"needle":"the","from":0,"forward":false,"hits":13179,"one_pass_ms":719.36,"first_ms":2.65,"total_ms":642.30,"answers":16}
+{"round":0,"needle":"the","from":238,"forward":true,"hits":13179,"one_pass_ms":732.63,"first_ms":1.82,"total_ms":643.23,"answers":15}
+{"round":0,"needle":"the","from":238,"forward":false,"hits":13179,"one_pass_ms":635.93,"first_ms":1.81,"total_ms":621.25,"answers":14}
+{"round":0,"needle":"interpreter","from":0,"forward":true,"hits":293,"one_pass_ms":573.73,"first_ms":1.19,"total_ms":601.23,"answers":16}
+{"round":0,"needle":"interpreter","from":0,"forward":false,"hits":293,"one_pass_ms":644.16,"first_ms":65.01,"total_ms":692.60,"answers":16}
+{"round":0,"needle":"interpreter","from":238,"forward":true,"hits":293,"one_pass_ms":705.17,"first_ms":5.66,"total_ms":655.60,"answers":18}
+{"round":0,"needle":"interpreter","from":238,"forward":false,"hits":293,"one_pass_ms":720.18,"first_ms":5.92,"total_ms":669.86,"answers":15}
+{"round":0,"needle":"Zhang","from":0,"forward":true,"hits":0,"one_pass_ms":584.08,"first_ms":null,"total_ms":517.35,"answers":14}
+{"round":0,"needle":"Zhang","from":0,"forward":false,"hits":0,"one_pass_ms":508.41,"first_ms":null,"total_ms":504.75,"answers":13}
+{"round":0,"needle":"Zhang","from":238,"forward":true,"hits":0,"one_pass_ms":501.35,"first_ms":null,"total_ms":486.56,"answers":15}
+{"round":0,"needle":"Zhang","from":238,"forward":false,"hits":0,"one_pass_ms":497.95,"first_ms":null,"total_ms":517.34,"answers":13}
+{"round":0,"needle":"no such text","from":0,"forward":true,"hits":0,"one_pass_ms":600.28,"first_ms":null,"total_ms":617.07,"answers":14}
+{"round":0,"needle":"no such text","from":0,"forward":false,"hits":0,"one_pass_ms":689.09,"first_ms":null,"total_ms":656.35,"answers":13}
+{"round":0,"needle":"no such text","from":238,"forward":true,"hits":0,"one_pass_ms":694.28,"first_ms":null,"total_ms":593.54,"answers":15}
+{"round":0,"needle":"no such text","from":238,"forward":false,"hits":0,"one_pass_ms":606.66,"first_ms":null,"total_ms":583.06,"answers":13}
+{"round":1,"needle":"the","from":0,"forward":true,"hits":13179,"one_pass_ms":650.83,"first_ms":0.75,"total_ms":664.29,"answers":17}
+{"round":1,"needle":"the","from":0,"forward":false,"hits":13179,"one_pass_ms":680.17,"first_ms":2.42,"total_ms":819.11,"answers":16}
+{"round":1,"needle":"the","from":238,"forward":true,"hits":13179,"one_pass_ms":733.13,"first_ms":1.84,"total_ms":870.45,"answers":15}
+{"round":1,"needle":"the","from":238,"forward":false,"hits":13179,"one_pass_ms":748.28,"first_ms":2.81,"total_ms":731.68,"answers":14}
+{"round":1,"needle":"interpreter","from":0,"forward":true,"hits":293,"one_pass_ms":615.91,"first_ms":0.76,"total_ms":627.15,"answers":16}
+{"round":1,"needle":"interpreter","from":0,"forward":false,"hits":293,"one_pass_ms":722.37,"first_ms":40.78,"total_ms":607.95,"answers":16}
+{"round":1,"needle":"interpreter","from":238,"forward":true,"hits":293,"one_pass_ms":607.24,"first_ms":4.87,"total_ms":596.30,"answers":18}
+{"round":1,"needle":"interpreter","from":238,"forward":false,"hits":293,"one_pass_ms":625.87,"first_ms":5.92,"total_ms":637.18,"answers":15}
+{"round":1,"needle":"Zhang","from":0,"forward":true,"hits":0,"one_pass_ms":538.27,"first_ms":null,"total_ms":527.18,"answers":14}
+{"round":1,"needle":"Zhang","from":0,"forward":false,"hits":0,"one_pass_ms":518.85,"first_ms":null,"total_ms":478.65,"answers":13}
+{"round":1,"needle":"Zhang","from":238,"forward":true,"hits":0,"one_pass_ms":506.67,"first_ms":null,"total_ms":514.59,"answers":15}
+{"round":1,"needle":"Zhang","from":238,"forward":false,"hits":0,"one_pass_ms":616.89,"first_ms":null,"total_ms":511.05,"answers":13}
+{"round":1,"needle":"no such text","from":0,"forward":true,"hits":0,"one_pass_ms":615.95,"first_ms":null,"total_ms":770.92,"answers":14}
+{"round":1,"needle":"no such text","from":0,"forward":false,"hits":0,"one_pass_ms":755.95,"first_ms":null,"total_ms":596.87,"answers":13}
+{"round":1,"needle":"no such text","from":238,"forward":true,"hits":0,"one_pass_ms":586.34,"first_ms":null,"total_ms":637.31,"answers":15}
+{"round":1,"needle":"no such text","from":238,"forward":false,"hits":0,"one_pass_ms":744.15,"first_ms":null,"total_ms":579.62,"answers":13}
+{"round":2,"needle":"the","from":0,"forward":true,"hits":13179,"one_pass_ms":644.33,"first_ms":0.78,"total_ms":639.05,"answers":17}
+{"round":2,"needle":"the","from":0,"forward":false,"hits":13179,"one_pass_ms":659.40,"first_ms":2.74,"total_ms":636.41,"answers":16}
+{"round":2,"needle":"the","from":238,"forward":true,"hits":13179,"one_pass_ms":1052.04,"first_ms":2.81,"total_ms":1056.33,"answers":15}
+{"round":2,"needle":"the","from":238,"forward":false,"hits":13179,"one_pass_ms":937.29,"first_ms":3.33,"total_ms":875.89,"answers":14}
+{"round":2,"needle":"interpreter","from":0,"forward":true,"hits":293,"one_pass_ms":725.17,"first_ms":1.24,"total_ms":1061.35,"answers":16}
+{"round":2,"needle":"interpreter","from":0,"forward":false,"hits":293,"one_pass_ms":996.50,"first_ms":70.87,"total_ms":1040.65,"answers":16}
+{"round":2,"needle":"interpreter","from":238,"forward":true,"hits":293,"one_pass_ms":633.27,"first_ms":4.76,"total_ms":567.00,"answers":18}
+{"round":2,"needle":"interpreter","from":238,"forward":false,"hits":293,"one_pass_ms":766.13,"first_ms":9.09,"total_ms":834.56,"answers":15}
+{"round":2,"needle":"Zhang","from":0,"forward":true,"hits":0,"one_pass_ms":836.89,"first_ms":null,"total_ms":814.04,"answers":14}
+{"round":2,"needle":"Zhang","from":0,"forward":false,"hits":0,"one_pass_ms":908.87,"first_ms":null,"total_ms":838.98,"answers":13}
+{"round":2,"needle":"Zhang","from":238,"forward":true,"hits":0,"one_pass_ms":699.89,"first_ms":null,"total_ms":759.32,"answers":15}
+{"round":2,"needle":"Zhang","from":238,"forward":false,"hits":0,"one_pass_ms":866.03,"first_ms":null,"total_ms":798.15,"answers":13}
+test app::matches::app_tests::timing has been running for over 60 seconds
+{"round":2,"needle":"no such text","from":0,"forward":true,"hits":0,"one_pass_ms":789.11,"first_ms":null,"total_ms":1010.31,"answers":14}
+{"round":2,"needle":"no such text","from":0,"forward":false,"hits":0,"one_pass_ms":962.16,"first_ms":null,"total_ms":715.66,"answers":13}
+{"round":2,"needle":"no such text","from":238,"forward":true,"hits":0,"one_pass_ms":589.26,"first_ms":null,"total_ms":592.33,"answers":15}
+{"round":2,"needle":"no such text","from":238,"forward":false,"hits":0,"one_pass_ms":620.37,"first_ms":null,"total_ms":625.72,"answers":13}
+test app::matches::app_tests::timing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 408 filtered out; finished in 65.81s

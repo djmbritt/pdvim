@@ -116,6 +116,13 @@ const KEEP_AROUND: (f32, f32) = (0.5, 1.5);
 /// each new piece, and until it has it, the piece does not show.
 const STALE_FOR: Duration = Duration::from_millis(250);
 
+/// How many pages a search asks for first, and at most at a time: the
+/// page in view alone first, so that a match on it shows at once.
+const SEARCHED_AT_ONCE: (usize, usize) = (1, 64);
+
+/// How a notice of the match gone to ends while pages are still searched.
+const SO_FAR: &str = " so far";
+
 
 /// Something that happened, for [`App::update`] to act on.
 #[derive(Debug, Clone)]
@@ -158,7 +165,7 @@ pub enum Message {
     /// the overview, this way, or could not be.
     RenderedSmall(u64, u32, RenderKey, Result<image::Handle, backend::Error>),
     /// A search in the document with this number finished, or failed.
-    Found(u64, Search, Result<Vec<Hit>, backend::Error>),
+    Found(u64, u64, Result<Vec<Hit>, backend::Error>),
     /// The pages in view of the document with this number were searched
     /// for what was being typed, or could not be.
     Previewed(u64, String, Result<Vec<Hit>, backend::Error>),
@@ -297,6 +304,23 @@ struct Results {
     current: Option<usize>,
     /// Whether the hits are highlighted.
     shown: bool,
+    /// The search, while it has pages left to look at.
+    searching: Option<Searching>,
+}
+
+/// A search still going on. The pages are searched a few at a time, from
+/// the page in view on in the search's direction, so that the first match
+/// shows without waiting for the last page, and a search given up for
+/// another stops.
+#[derive(Debug)]
+struct Searching {
+    /// Tells its answers from those of a search since given up.
+    number: u64,
+    needle: backend::Needle,
+    /// The pages still to search, the next one last.
+    rest: Vec<u32>,
+    /// How many pages to ask for next.
+    step: usize,
 }
 
 /// An open document.
@@ -994,10 +1018,7 @@ impl App {
                 self.on_measured(id, result);
                 Task::none()
             }
-            Message::Found(id, search, result) => {
-                self.on_found(id, search, result);
-                Task::none()
-            }
+            Message::Found(id, number, result) => self.on_found(id, number, result),
             Message::Previewed(id, needle, result) => {
                 self.on_previewed(id, needle, result);
                 Task::none()
@@ -3009,6 +3030,7 @@ impl App {
     /// repeats the last search.
     fn search_for(&mut self, needle: &str, forward: bool, whole_word: bool) -> Task<Message> {
         let finding = self.finding;
+        let number = self.next_id();
         let Some(document) = current_document(&mut self.tabs, self.current) else {
             return Task::none();
         };
@@ -3022,48 +3044,120 @@ impl App {
             (needle.to_owned(), whole_word)
         };
         self.notice = Notice::Info(format!("searching for {needle}"));
-        let found = document.backend.search(finding.needle(&needle, whole_word));
-        let search = Search {
-            needle,
-            forward,
-            whole_word,
-        };
-        Task::perform(found, move |result| Message::Found(id, search, result))
-    }
-
-    fn on_found(&mut self, id: u64, search: Search, result: Result<Vec<Hit>, backend::Error>) {
-        let Some(document) = document_by_id(&mut self.tabs, id) else {
-            return;
-        };
-        let hits = match result {
-            Ok(hits) => hits,
-            Err(error) => {
-                self.notice = Notice::Error(error.to_string());
-                return;
-            }
-        };
-        self.notice = if hits.is_empty() {
-            Notice::Error(format!("not found: {}", search.needle))
-        } else {
-            Notice::None
-        };
-        // Start from the page in view: the first hit on or after it when
-        // searching forward, the last hit on or before it otherwise.
+        // From the page in view to the end the search heads for, then
+        // round from the other end.
         let here = document.reader.current_page();
-        let current = if search.forward {
-            hits.iter().position(|hit| hit.page >= here).or(Some(0))
+        let pages = 0..document.reader.page_count();
+        let mut rest: Vec<u32> = if forward {
+            let ahead = pages.clone().filter(|page| *page >= here);
+            ahead.chain(pages.filter(|page| *page < here)).collect()
         } else {
-            hits.iter()
-                .rposition(|hit| hit.page <= here)
-                .or_else(|| hits.len().checked_sub(1))
+            let ahead = pages.clone().filter(|page| *page <= here).rev();
+            ahead.chain(pages.filter(|page| *page > here).rev()).collect()
         };
+        rest.reverse();
         document.results = Results {
-            search: Some(search),
-            hits,
+            searching: Some(Searching {
+                number,
+                needle: finding.needle(&needle, whole_word),
+                rest,
+                step: SEARCHED_AT_ONCE.0,
+            }),
+            search: Some(Search {
+                needle,
+                forward,
+                whole_word,
+            }),
+            hits: Vec::new(),
             current: None,
             shown: true,
         };
-        jump_to(document, current, &mut self.notice);
+        self.search_on(id)
+    }
+
+    /// Asks for the next pages of a document's search, or ends it when
+    /// none are left.
+    fn search_on(&mut self, id: u64) -> Task<Message> {
+        let Some(document) = document_by_id(&mut self.tabs, id) else {
+            return Task::none();
+        };
+        let results = &mut document.results;
+        let Some(searching) = &mut results.searching else {
+            return Task::none();
+        };
+        let from = searching.rest.len().saturating_sub(searching.step);
+        let mut pages = searching.rest.split_off(from);
+        if pages.is_empty() {
+            results.searching = None;
+            let said_so_far =
+                matches!(&self.notice, Notice::Info(said) if said.ends_with(SO_FAR));
+            if results.hits.is_empty() {
+                let needle = results.search.as_ref().map(|search| search.needle.as_str());
+                self.notice = Notice::Error(format!("not found: {}", needle.unwrap_or_default()));
+            } else if let Some(current) = results.current
+                && said_so_far
+            {
+                self.notice = Notice::Info(match_notice(current, results));
+            }
+            return Task::none();
+        }
+        pages.reverse();
+        searching.step = searching.step.saturating_mul(2).min(SEARCHED_AT_ONCE.1);
+        let number = searching.number;
+        let found = document
+            .backend
+            .search_pages(searching.needle.clone(), pages);
+        Task::perform(found, move |result| Message::Found(id, number, result))
+    }
+
+    /// Takes in the matches on some pages of a search, which come in the
+    /// order the pages were searched, and goes to the first of them if
+    /// none was gone to yet.
+    fn on_found(
+        &mut self,
+        id: u64,
+        number: u64,
+        result: Result<Vec<Hit>, backend::Error>,
+    ) -> Task<Message> {
+        let Some(document) = document_by_id(&mut self.tabs, id) else {
+            return Task::none();
+        };
+        let results = &mut document.results;
+        if results.searching.as_ref().map(|searching| searching.number) != Some(number) {
+            return Task::none();
+        }
+        let found = match result {
+            Ok(found) => found,
+            Err(error) => {
+                results.searching = None;
+                self.notice = Notice::Error(error.to_string());
+                return Task::none();
+            }
+        };
+        let forward = results.search.as_ref().is_some_and(|search| search.forward);
+        // The match to go to is on the first page with any: the first on
+        // it when searching forward, the last otherwise.
+        let nearest = found.first().map(|hit| hit.page);
+        let current = results.current.and_then(|current| results.hits.get(current));
+        let before = current.map(|current| {
+            let earlier = found.iter().filter(|hit| hit.page < current.page);
+            earlier.count()
+        });
+        results.hits.extend(found);
+        // Each page's matches stay in their order.
+        results.hits.sort_by_key(|hit| hit.page);
+        if let (Some(current), Some(before)) = (results.current, before) {
+            results.current = Some(current.saturating_add(before));
+        } else if let Some(nearest) = nearest {
+            let on_it = |hit: &Hit| hit.page == nearest;
+            let index = if forward {
+                results.hits.iter().position(on_it)
+            } else {
+                results.hits.iter().rposition(on_it)
+            };
+            jump_to(document, index, &mut self.notice);
+        }
+        self.search_on(id)
     }
 
     /// Moves to the next hit in the direction of the last search, or
@@ -3078,11 +3172,22 @@ impl App {
         };
         results.shown = true;
         let count = results.hits.len();
+        let forward = search.forward == same_direction;
+        // A search still going on may yet find a match past the last one
+        // known, or before the first.
+        let round = match results.current {
+            Some(current) if forward => current.saturating_add(1) >= count,
+            Some(current) => current == 0,
+            None => true,
+        };
+        if results.searching.is_some() && round {
+            self.notice = Notice::Info(format!("still searching for {}", search.needle));
+            return Task::none();
+        }
         if count == 0 {
             self.notice = Notice::Error(format!("not found: {}", search.needle));
             return Task::none();
         }
-        let forward = search.forward == same_direction;
         let next = match (results.current, forward) {
             (None, true) => 0,
             (None, false) => count.saturating_sub(1),
@@ -4915,12 +5020,23 @@ fn jump_to(document: &mut Document, index: Option<usize>, notice: &mut Notice) {
     document.jumps.record(document.reader.place());
     document.reader.reveal(hit.page, hit.area);
     if !matches!(notice, Notice::Error(_)) {
-        *notice = Notice::Info(format!(
-            "match {} of {}",
-            index.saturating_add(1),
-            document.results.hits.len()
-        ));
+        *notice = Notice::Info(match_notice(index, &document.results));
     }
+}
+
+/// What to say of the match gone to: which it is of how many, of those
+/// found so far while pages are still searched.
+fn match_notice(index: usize, results: &Results) -> String {
+    let so_far = if results.searching.is_some() {
+        SO_FAR
+    } else {
+        ""
+    };
+    format!(
+        "match {} of {}{so_far}",
+        index.saturating_add(1),
+        results.hits.len()
+    )
 }
 
 /// Hides the search results and the frame around the marking gone to.

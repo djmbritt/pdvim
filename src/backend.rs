@@ -451,12 +451,8 @@ enum Request {
     /// A page to draw, and how many times the view had moved on when it
     /// was asked for.
     Render(RenderJob, u64, oneshot::Sender<Result<Bitmap, Error>>),
-    /// Every page searched, or only these.
-    Search(
-        Needle,
-        Option<Vec<u32>>,
-        oneshot::Sender<Result<Vec<Hit>, Error>>,
-    ),
+    /// These pages searched.
+    Search(Needle, Vec<u32>, oneshot::Sender<Result<Vec<Hit>, Error>>),
     Measure(oneshot::Sender<Result<Vec<Rect>, Error>>),
     Links(Vec<u32>, oneshot::Sender<Result<PageLinks, Error>>),
     Figures(Vec<u32>, oneshot::Sender<Result<PageFigures, Error>>),
@@ -679,21 +675,15 @@ impl Backend {
         let _: u64 = self.moved_on.fetch_add(1, Ordering::Relaxed);
     }
 
-    /// Finds every place the text occurs, in page order.
-    pub fn search(&self, needle: Needle) -> impl Future<Output = Result<Vec<Hit>, Error>> + use<> {
-        let (reply, answer) = oneshot::channel();
-        self.ask(Request::Search(needle, None, reply));
-        async move { answer.await.unwrap_or(Err(Error::Closed)) }
-    }
-
-    /// Finds every place the text occurs on some pages, in page order.
+    /// Finds every place the text occurs on some pages, in the order the
+    /// pages are given.
     pub fn search_pages(
         &self,
         needle: Needle,
         pages: Vec<u32>,
     ) -> impl Future<Output = Result<Vec<Hit>, Error>> + use<> {
         let (reply, answer) = oneshot::channel();
-        self.ask(Request::Search(needle, Some(pages), reply));
+        self.ask(Request::Search(needle, pages, reply));
         async move { answer.await.unwrap_or(Err(Error::Closed)) }
     }
 
@@ -2780,18 +2770,13 @@ impl Worker {
             .collect()
     }
 
-    /// Searches every page in order, or only some.
-    fn search(
-        &mut self,
-        needle: &Needle,
-        pages: Option<Vec<u32>>,
-    ) -> Result<Vec<Hit>, mupdf::Error> {
+    /// Searches some pages, in the order given.
+    fn search(&mut self, needle: &Needle, pages: Vec<u32>) -> Result<Vec<Hit>, mupdf::Error> {
         let mut hits = Vec::new();
         if needle.text.trim().is_empty() {
             return Ok(hits);
         }
         let count = u32::try_from(self.document.page_count()?).unwrap_or(0);
-        let pages = pages.unwrap_or_else(|| (0..count).collect());
         for number in pages.into_iter().filter(|page| *page < count) {
             self.render_waiting();
             // MuPDF's own search ignores case and finds parts of words, so

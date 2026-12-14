@@ -22,6 +22,10 @@ impl App {
             return Task::none();
         };
         let id = document.id;
+        if document.results.searching.is_some() {
+            self.notice = Notice::Info("still searching".to_owned());
+            return Task::none();
+        }
         if document.results.search.is_none() || document.results.hits.is_empty() {
             self.notice = Notice::Error("no matches to list: search first".to_owned());
             return Task::none();
@@ -193,45 +197,106 @@ mod tests {
 
 #[cfg(test)]
 mod app_tests {
+    use iced::futures::StreamExt;
     use iced::futures::executor::block_on;
 
     use crate::app::pointer::{Click, Pointer};
     use crate::app::testing::{on_screen, read, selected, showing};
-    use crate::app::{Action, App, Message, Search, move_view};
+    use crate::app::{Action, App, Message, Notice, move_view};
     use iced::Task;
 
     /// Searches the document in view at once, as `/` does once the
     /// backend answers.
-    fn search(app: &mut App, id: u64, text: &str, whole_word: bool) -> usize {
-        let needle = app.finding.needle(text, whole_word);
-        let found = block_on(app.document().unwrap().backend.search(needle));
-        let search = Search {
-            needle: text.to_owned(),
-            forward: true,
-            whole_word,
-        };
-        let _: Task<Message> = app.update(Message::Found(id, search, found));
+    fn search(app: &mut App, text: &str, whole_word: bool) -> usize {
+        let task = app.search_for(text, true, whole_word);
+        carry_out(app, task);
         app.document().unwrap().results.hits.len()
+    }
+
+    /// Carries out a task, and the tasks of the messages it gives.
+    fn carry_out(app: &mut App, task: Task<Message>) {
+        let mut tasks = vec![task];
+        while let Some(task) = tasks.pop() {
+            let Some(mut stream) = iced_runtime::task::into_stream(task) else {
+                continue;
+            };
+            while let Some(action) = block_on(stream.next()) {
+                if let iced_runtime::Action::Output(message) = action {
+                    tasks.push(app.update(message));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_search_starts_at_the_page_in_view_and_finds_what_one_pass_finds() {
+        let (mut app, _) = showing("pages.pdf");
+        let pages = app.document().unwrap().reader.page_count();
+        assert_eq!(pages, 3);
+        let needle = app.finding.needle("line", false);
+        let all = (0..pages).collect();
+        let whole = block_on(app.document().unwrap().backend.search_pages(needle, all)).unwrap();
+        for page in 0..pages {
+            assert!(whole.iter().any(|hit| hit.page == page), "page {page}");
+        }
+        for (from, forward) in [0, 1, 2].into_iter().flat_map(|from| [(from, true), (from, false)])
+        {
+            app.document_mut().unwrap().reader.go_to_page(from);
+            let task = app.search_for("line", forward, false);
+            carry_out(&mut app, task);
+            let results = &app.document().unwrap().results;
+            assert!(results.searching.is_none());
+            assert_eq!(results.hits, whole, "from page {from}, forward: {forward}");
+            let nearest = if forward {
+                whole.iter().position(|hit| hit.page >= from)
+            } else {
+                whole.iter().rposition(|hit| hit.page <= from)
+            };
+            assert_eq!(results.current, nearest, "from page {from}, forward: {forward}");
+            let said = format!("match {} of {}", nearest.unwrap() + 1, whole.len());
+            assert!(matches!(&app.notice, Notice::Info(notice) if *notice == said));
+        }
+    }
+
+    #[test]
+    fn a_step_waits_for_a_search_still_going_on() {
+        let (mut app, _) = showing("pages.pdf");
+        let unanswered = app.search_for("line", true, false);
+        let _: Task<Message> = app.step_search(true);
+        assert!(matches!(&app.notice, Notice::Info(said) if said.starts_with("still searching")));
+        assert_eq!(app.document().unwrap().results.current, None);
+        carry_out(&mut app, unanswered);
+        assert_eq!(app.document().unwrap().results.current, Some(0));
+    }
+
+    #[test]
+    fn the_answers_of_a_search_given_up_are_left_out() {
+        let (mut app, _) = showing("pages.pdf");
+        let given_up = app.search_for("line", true, false);
+        assert_eq!(search(&mut app, "no such text", false), 0);
+        carry_out(&mut app, given_up);
+        assert_eq!(app.document().unwrap().results.hits.len(), 0);
+        assert!(matches!(&app.notice, Notice::Error(said) if said.starts_with("not found")));
     }
 
     #[test]
     fn a_capital_makes_a_search_match_case() {
-        let (mut app, id) = showing("text.pdf");
+        let (mut app, _) = showing("text.pdf");
         // "Hello, world. A line of text" and "second line -- with words".
-        assert_eq!(search(&mut app, id, "line", false), 2);
-        assert_eq!(search(&mut app, id, "Line", false), 0);
-        assert_eq!(search(&mut app, id, "Hello", false), 1);
+        assert_eq!(search(&mut app, "line", false), 2);
+        assert_eq!(search(&mut app, "Line", false), 0);
+        assert_eq!(search(&mut app, "Hello", false), 1);
         app.finding.smartcase = false;
-        assert_eq!(search(&mut app, id, "Line", false), 2);
+        assert_eq!(search(&mut app, "Line", false), 2);
         // A word is found only whole, in any case.
-        assert_eq!(search(&mut app, id, "wor", true), 0);
-        assert_eq!(search(&mut app, id, "WORDS", true), 1);
+        assert_eq!(search(&mut app, "wor", true), 0);
+        assert_eq!(search(&mut app, "WORDS", true), 1);
     }
 
     #[test]
     fn every_match_is_listed_with_its_line_once_the_text_is_read() {
         let (mut app, id) = showing("text.pdf");
-        assert_eq!(search(&mut app, id, "line", false), 2);
+        assert_eq!(search(&mut app, "line", false), 2);
         let _: Task<Message> = app.show_matches();
         assert!(app.match_list.is_none(), "listed before the text is read");
         read(&mut app, id, 0);

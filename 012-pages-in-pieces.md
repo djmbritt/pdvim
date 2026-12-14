@@ -110,6 +110,27 @@ nothing in the lines changed.
 - Rendering straight to RGBA to save the copy is not the same picture
   (2 pages in 60 differed), and is no faster once the bitmap passes 32 MB.
 
+## Start-up, changed afterwards
+
+This machine has NVIDIA's Vulkan driver installed and no NVIDIA card: the
+0.25 s it costs is spent learning that. `c824e81` has pdvim start itself over
+with `VK_LOADER_DRIVERS_DISABLE=*nvidia*` when the kernel's `nvidia` module
+is not loaded, the driver is installed and no choice of drivers is set.
+13 runs each of the build before (`old`) and after (`new`), interleaved,
+the manual, warm cache, `bench/measure.py`
+([`data/startup-absent-driver.jsonl`](data/startup-absent-driver.jsonl)):
+
+| | Before | After |
+| --- | ---: | ---: |
+| Window appears, median (s) | 0.40 | 0.21 |
+| Window appears, soonest (s) | 0.35 | 0.16 |
+| Open and drawn, median (s) | 0.44 | 0.23 |
+| Processor, median (s) | 0.41 | 0.29 |
+
+The machine was busy in bursts: both builds have runs twice their median.
+Disabling the software driver (lavapipe) as well gained nothing that
+could be told from the noise, so it is left alone.
+
 ## Not done
 
 - The wheel, rotation, trimmed margins and the page-at-a-time modes were

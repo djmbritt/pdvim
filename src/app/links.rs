@@ -337,6 +337,7 @@ impl App {
             rotation: document.reader.rotation(),
             clip: Some(clip),
             palette: None,
+            piece: None,
         });
         self.notice = Notice::Info("copying the picture".to_owned());
         Task::perform(

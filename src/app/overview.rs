@@ -183,6 +183,7 @@ impl App {
                 rotation,
                 clip: None,
                 palette: recolor,
+                piece: None,
             });
             tasks.push(Task::perform(render, move |result| {
                 let handle = result.map(|bitmap| {

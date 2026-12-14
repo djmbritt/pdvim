@@ -32,6 +32,10 @@ const EDGE: f32 = 0.5;
 /// the reader keeps their place.
 const SCREEN_OVERLAP: f32 = 0.1;
 
+/// How many window heights above and below the window the pages that
+/// [`Reader::pages_around`] gives reach, when continuous.
+const AROUND: f32 = 2.0;
+
 /// The point that stays put while the zoom changes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Anchor {
@@ -291,6 +295,63 @@ impl Reader {
         }
         self.layout
             .pages_between(self.y, self.y + self.window.1 / self.zoom)
+    }
+
+    /// Every page that shows, or soon may, with where it is in the window
+    /// in screen pixels, and whether it is scrolled to. Scrolled to are the
+    /// pages within [`AROUND`] window heights above and below the window,
+    /// when continuous, and those of the row shown, a page or a spread at
+    /// a time; the pages of the rows before and after that one are turned
+    /// to instead, and are where they would be then: the row after from
+    /// its top, the row before from its bottom.
+    pub fn pages_around(&self) -> Vec<(u32, Rect, bool)> {
+        let height = self.window.1 / self.zoom;
+        if !self.mode.paged() {
+            let reach = AROUND * height;
+            return self
+                .layout
+                .pages_between(self.y - reach, self.y + height + reach)
+                .filter_map(|page| Some((page, self.page_on_screen(page)?, true)))
+                .collect();
+        }
+        let mut pages: Vec<_> = self
+            .layout
+            .row_pages(self.shown)
+            .filter_map(|page| Some((page, self.page_on_screen(page)?, true)))
+            .collect();
+        for (rows, at_bottom) in [(1, false), (-1, true)] {
+            let Some(first) = self.layout.row_page_by(self.shown, rows) else {
+                continue;
+            };
+            let Some((top, bottom)) = self.layout.row_band(first) else {
+                continue;
+            };
+            // Where the top of the window would be: see `shown_band`.
+            let spare = (bottom - top) - height;
+            let y = if spare <= 0.0 {
+                top + spare / 2.0
+            } else if at_bottom {
+                top + spare
+            } else {
+                top
+            };
+            pages.extend(self.layout.row_pages(first).filter_map(|page| {
+                let area = self.layout.page_rect(page)?;
+                let turned = Rect {
+                    left: (area.left - self.x) * self.zoom,
+                    top: (area.top - y) * self.zoom,
+                    right: (area.right - self.x) * self.zoom,
+                    bottom: (area.bottom - y) * self.zoom,
+                };
+                Some((page, turned, false))
+            }));
+        }
+        pages
+    }
+
+    /// The width and height of the window, in screen pixels.
+    pub const fn window(&self) -> (f32, f32) {
+        self.window
     }
 
     /// Tells the reader the window's size, in screen pixels.

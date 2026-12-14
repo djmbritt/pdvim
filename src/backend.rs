@@ -10,6 +10,7 @@
 use std::collections::VecDeque;
 use std::future::Future;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError, mpsc};
 use std::thread;
 
@@ -24,6 +25,14 @@ use crate::layout::{PageSize, Rect, Rotation};
 use crate::num;
 use crate::prose;
 use crate::recolor::{Palette, Rgb};
+
+/// How wide and how tall the pieces a page's picture is drawn in are, in
+/// pixels; those along its right and bottom edges are what is left. A page
+/// is drawn a piece at a time, each only when the window comes near it, so
+/// that what a zoom costs follows the size of the window, not of the page.
+/// A whole piece is large enough that iced hands it to the graphics card
+/// on a thread of its own, not on the one that draws the window.
+pub const PIECE: (u32, u32) = (1024, 1024);
 
 /// The longest side a rendered page may have, in pixels. Graphics cards
 /// refuse textures much larger than this, so a page zoomed in further is
@@ -97,6 +106,17 @@ pub enum Error {
     Export(String),
     #[error("the document was closed")]
     Closed,
+    /// The piece asked for was not drawn: the view had moved on.
+    #[error("the page is no longer wanted as it was")]
+    Superseded,
+}
+
+/// A piece of a page's picture: which, counted from 0 across and down the
+/// picture, in pieces of [`PIECE`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Piece {
+    pub column: u32,
+    pub row: u32,
 }
 
 /// A page to render and how.
@@ -112,6 +132,8 @@ pub struct RenderJob {
     pub clip: Option<Rect>,
     /// The colours to recolour the page in, if any.
     pub palette: Option<Palette>,
+    /// The piece of the picture to render. The whole picture when absent.
+    pub piece: Option<Piece>,
 }
 
 /// A page to write to a file, as `:export` asks.
@@ -426,7 +448,9 @@ pub struct Opened {
 
 /// A request to the worker, with the channel to answer on.
 enum Request {
-    Render(RenderJob, oneshot::Sender<Result<Bitmap, Error>>),
+    /// A page to draw, and how many times the view had moved on when it
+    /// was asked for.
+    Render(RenderJob, u64, oneshot::Sender<Result<Bitmap, Error>>),
     /// Every page searched, or only these.
     Search(
         Needle,
@@ -626,6 +650,8 @@ pub struct Markup {
 #[derive(Debug, Clone)]
 pub struct Backend {
     requests: mpsc::Sender<Request>,
+    /// How many times the view has moved on from the pieces asked for.
+    moved_on: Arc<AtomicU64>,
 }
 
 impl Backend {
@@ -636,11 +662,21 @@ impl Backend {
         let _: Result<(), mpsc::SendError<Request>> = self.requests.send(request);
     }
 
-    /// Renders a page.
+    /// Renders a page, or a piece of one.
     pub fn render(&self, job: RenderJob) -> impl Future<Output = Result<Bitmap, Error>> + use<> {
         let (reply, answer) = oneshot::channel();
-        self.ask(Request::Render(job, reply));
+        let asked = self.moved_on.load(Ordering::Relaxed);
+        self.ask(Request::Render(job, asked, reply));
         async move { answer.await.unwrap_or(Err(Error::Closed)) }
+    }
+
+    /// Says that the pieces asked for so far and not yet drawn are no
+    /// longer wanted, as after a zoom or a jump: each is answered with
+    /// [`Error::Superseded`] rather than drawn, so that those asked for
+    /// next do not wait behind them. Whole pages asked for are drawn all
+    /// the same.
+    pub fn supersede(&self) {
+        let _: u64 = self.moved_on.fetch_add(1, Ordering::Relaxed);
     }
 
     /// Finds every place the text occurs, in page order.
@@ -812,13 +848,17 @@ pub fn open(
     fonts::install();
     let (reply, answer) = oneshot::channel();
     let (requests, inbox) = mpsc::channel();
+    let moved_on = Arc::new(AtomicU64::new(0));
     let name = path.display().to_string();
     let spawned = thread::Builder::new()
         .name("pdvim-document".to_owned())
         .spawn(move || {
             let document = match load(&path, password.as_deref(), flow) {
                 Ok((document, sizes, flow)) => {
-                    let backend = Backend { requests };
+                    let backend = Backend {
+                        requests,
+                        moved_on: Arc::clone(&moved_on),
+                    };
                     let info = Box::new(read_info(&document));
                     let labels = page_labels(&document);
                     if reply
@@ -847,7 +887,8 @@ pub fn open(
                 inbox,
                 deferred: VecDeque::new(),
                 recordings: VecDeque::new(),
-                painters: Painters::new(),
+                painters: Painters::new(&moved_on),
+                moved_on,
             }
             .serve();
         });
@@ -1048,6 +1089,7 @@ pub fn examine(bytes: &[u8], magic: &str, pages: u32) {
                     rotation,
                     clip: None,
                     palette: Some(Palette::default()),
+                    piece: None,
                 },
                 1000.0,
             );
@@ -2439,14 +2481,24 @@ struct Worker {
     recordings: VecDeque<Arc<Recording>>,
     /// The threads pages are drawn on.
     painters: Painters,
+    /// How many times the view has moved on from the pieces asked for.
+    moved_on: Arc<AtomicU64>,
 }
 
-/// A page to draw from its recording, and where to send the picture.
+/// A page to draw from its recording, how many times the view had moved on
+/// when it was asked for, and where to send the picture.
 type Painting = (
     Arc<Recording>,
     RenderJob,
+    u64,
     oneshot::Sender<Result<Bitmap, Error>>,
 );
+
+/// Whether a job is for a piece that the view has moved on from since it
+/// was asked for.
+fn superseded(job: &RenderJob, asked: u64, moved_on: &AtomicU64) -> bool {
+    job.piece.is_some() && asked < moved_on.load(Ordering::Relaxed)
+}
 
 /// Threads that draw pages from their recordings, apart from the worker,
 /// so that a page that takes long to draw, as a crafted font can make it,
@@ -2458,15 +2510,16 @@ struct Painters {
 
 impl Painters {
     /// Starts the threads. Without them, pages are drawn on the worker.
-    fn new() -> Self {
+    fn new(moved_on: &Arc<AtomicU64>) -> Self {
         let (paintings, waiting) = mpsc::channel::<Painting>();
         let waiting = Arc::new(Mutex::new(waiting));
         let started = (0..PAINTERS)
             .filter(|_| {
                 let waiting = Arc::clone(&waiting);
+                let moved_on = Arc::clone(moved_on);
                 thread::Builder::new()
                     .name("pdvim-painter".to_owned())
-                    .spawn(move || paint(&waiting))
+                    .spawn(move || paint(&waiting, &moved_on))
                     .is_ok()
             })
             .count();
@@ -2486,17 +2539,21 @@ impl Painters {
 
 /// Draws the pages handed to the painters, one at a time, until the worker
 /// is gone.
-fn paint(waiting: &Mutex<mpsc::Receiver<Painting>>) {
+fn paint(waiting: &Mutex<mpsc::Receiver<Painting>>, moved_on: &AtomicU64) {
     loop {
         // Held only while waiting, so that the others take the next one.
         let next = waiting
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .recv();
-        let Ok((recording, job, reply)) = next else {
+        let Ok((recording, job, asked, reply)) = next else {
             return;
         };
-        reply.answer(drawn(&recording, job));
+        if superseded(&job, asked, moved_on) {
+            reply.answer(Err(Error::Superseded));
+        } else {
+            reply.answer(drawn(&recording, job));
+        }
     }
 }
 
@@ -2546,7 +2603,7 @@ impl Worker {
     fn answer(&mut self, request: Request) {
         // The asker may have gone away meanwhile; a failed reply is fine.
         match request {
-            Request::Render(job, reply) => self.render_apart(job, reply),
+            Request::Render(job, asked, reply) => self.render_apart(job, asked, reply),
             Request::Search(needle, pages, reply) => {
                 reply.answer(
                     self.search(&needle, pages)
@@ -2651,8 +2708,8 @@ impl Worker {
     /// aside until the long one is done.
     fn render_waiting(&mut self) {
         while let Ok(request) = self.inbox.try_recv() {
-            if let Request::Render(job, reply) = request {
-                self.render_apart(job, reply);
+            if let Request::Render(job, asked, reply) = request {
+                self.render_apart(job, asked, reply);
             } else {
                 self.deferred.push_back(request);
             }
@@ -2690,7 +2747,17 @@ impl Worker {
 
     /// Records a page here, where the document is, and has it drawn on a
     /// painter, which replies; on the worker if no painter can take it.
-    fn render_apart(&mut self, job: RenderJob, reply: oneshot::Sender<Result<Bitmap, Error>>) {
+    fn render_apart(
+        &mut self,
+        job: RenderJob,
+        asked: u64,
+        reply: oneshot::Sender<Result<Bitmap, Error>>,
+    ) {
+        // Not even recorded, when the view has moved on from it.
+        if superseded(&job, asked, &self.moved_on) {
+            reply.answer(Err(Error::Superseded));
+            return;
+        }
         let recording = match self.recording(job.page) {
             Ok(recording) => recording,
             Err(error) => {
@@ -2698,7 +2765,9 @@ impl Worker {
                 return;
             }
         };
-        if let Some((recording, job, reply)) = self.painters.hand((recording, job, reply)) {
+        if let Some((recording, job, _, reply)) =
+            self.painters.hand((recording, job, asked, reply))
+        {
             reply.answer(drawn(&recording, job));
         }
     }
@@ -2807,14 +2876,14 @@ fn content_box(
     found
 }
 
-/// Draws a recorded page, or the part of it the job asks for, to a bitmap
-/// whose longest side is at most `longest_side` pixels.
-pub fn render(
-    recording: &Recording,
-    job: RenderJob,
+/// Where a page's picture, or the part of the page the job asks for, lands
+/// when drawn: how it is scaled and turned, the area it covers, and the
+/// pixels that hold it, whose longest side is at most `longest_side`.
+fn placed(
+    bounds: mupdf::Rect,
+    job: &RenderJob,
     longest_side: f32,
-) -> Result<Bitmap, mupdf::Error> {
-    let bounds = recording.bounds;
+) -> (Matrix, mupdf::Rect, mupdf::IRect) {
     let area = job.clip.map_or(bounds, |clip| mupdf::Rect {
         x0: bounds.x0 + clip.left,
         y0: bounds.y0 + clip.top,
@@ -2827,11 +2896,65 @@ pub fn render(
     let mut transform = Matrix::new_scale(scale, scale);
     transform.rotate(job.rotation.degrees());
 
-    let mut pixels = area.transform(&transform).round();
+    let area = area.transform(&transform);
+    let mut pixels = area.round();
     // A page so long and thin that its short side comes to nothing still
     // gets a pixel, as an image of no pixels cannot be shown.
     pixels.x1 = pixels.x1.max(pixels.x0.saturating_add(1));
     pixels.y1 = pixels.y1.max(pixels.y0.saturating_add(1));
+    (transform, area, pixels)
+}
+
+/// How many pixels wide and tall the whole picture of a page of that size
+/// is, drawn as the job asks, whatever piece of it the job is for: what the
+/// reader lays the pieces out by.
+pub fn picture_size(size: PageSize, job: &RenderJob) -> (u32, u32) {
+    let bounds = mupdf::Rect {
+        x0: 0.0,
+        y0: 0.0,
+        x1: size.width,
+        y1: size.height,
+    };
+    let (_, _, pixels) = placed(bounds, job, LONGEST_SIDE);
+    let length = |from: i32, to: i32| u32::try_from(to.saturating_sub(from)).unwrap_or(0);
+    (length(pixels.x0, pixels.x1), length(pixels.y0, pixels.y1))
+}
+
+/// The pixels of a picture that one piece of it holds: none, when the
+/// picture has no such piece.
+fn piece_of(whole: mupdf::IRect, piece: Piece) -> mupdf::IRect {
+    let step = |from: i32, pieces: u32, size: u32| {
+        let along = i64::from(pieces).saturating_mul(i64::from(size));
+        i32::try_from(i64::from(from).saturating_add(along)).unwrap_or(i32::MAX)
+    };
+    let left = step(whole.x0, piece.column, PIECE.0);
+    let top = step(whole.y0, piece.row, PIECE.1);
+    mupdf::IRect {
+        x0: left,
+        y0: top,
+        x1: step(left, 1, PIECE.0).min(whole.x1),
+        y1: step(top, 1, PIECE.1).min(whole.y1),
+    }
+}
+
+/// Draws a recorded page, or the part of it the job asks for, or one piece
+/// of that picture, to a bitmap; the whole picture's longest side is at
+/// most `longest_side` pixels. A piece the picture does not have comes out
+/// as a bitmap of no pixels.
+pub fn render(
+    recording: &Recording,
+    job: RenderJob,
+    longest_side: f32,
+) -> Result<Bitmap, mupdf::Error> {
+    let (transform, area, whole) = placed(recording.bounds, &job, longest_side);
+    let pixels = job.piece.map_or(whole, |piece| piece_of(whole, piece));
+    if pixels.x1 <= pixels.x0 || pixels.y1 <= pixels.y0 {
+        return Ok(Bitmap {
+            width: 0,
+            height: 0,
+            pixels: Vec::new(),
+        });
+    }
     let mut pixmap = Pixmap::new_with_rect(&Colorspace::device_rgb(), pixels, false)?;
     pixmap.clear_with(i32::from(u8::MAX))?;
     {
@@ -2839,9 +2962,12 @@ pub fn render(
         // pixels are complete.
         let device = Device::from_pixmap(&pixmap)?;
         // Only what lands in the bitmap is drawn.
-        recording
-            .list
-            .run(&device, &transform, area.transform(&transform))?;
+        let drawn = if job.piece.is_some() {
+            area.intersect(&mupdf::Rect::from(pixels))
+        } else {
+            area
+        };
+        recording.list.run(&device, &transform, drawn)?;
     }
     Ok(to_bitmap(&pixmap, job.palette))
 }
@@ -3179,7 +3305,8 @@ mod tests {
             inbox,
             deferred: VecDeque::new(),
             recordings: VecDeque::new(),
-            painters: Painters::new(),
+            painters: Painters::new(&Arc::default()),
+            moved_on: Arc::default(),
         }
     }
 
@@ -3190,6 +3317,7 @@ mod tests {
             rotation: Rotation::None,
             clip: None,
             palette: None,
+            piece: None,
         }
     }
 
@@ -3220,7 +3348,7 @@ mod tests {
         let mut worker = worker(&file.0);
         let here = worker.render(job(1.5)).unwrap();
         let (reply, answer) = oneshot::channel();
-        worker.answer(Request::Render(job(1.5), reply));
+        worker.answer(Request::Render(job(1.5), 0, reply));
         let painted = iced::futures::executor::block_on(answer).unwrap().unwrap();
         assert_eq!(
             painted.pixels, here.pixels,
@@ -3228,6 +3356,80 @@ mod tests {
         );
         // The recording made for the worker is the one the painter played.
         assert_eq!(worker.recordings.len(), 1, "one recording");
+    }
+
+    #[test]
+    fn the_pieces_of_a_picture_put_together_are_the_picture() {
+        let file = Scratch::new("pieces", text_pdf());
+        let mut worker = worker(&file.0);
+        let whole = worker.render(job(3.0)).unwrap();
+        let size = *page_sizes(&worker.document, None).unwrap().first().unwrap();
+        assert_eq!(
+            picture_size(size, &job(3.0)),
+            (whole.width, whole.height),
+            "the size the reader lays the pieces out by is the picture's"
+        );
+        let columns = whole.width.div_ceil(PIECE.0);
+        let rows = whole.height.div_ceil(PIECE.1);
+        assert!(columns > 1 && rows > 1, "the picture takes several pieces");
+        let width = num::index(whole.width);
+        let mut joined = vec![0_u8; whole.pixels.len()];
+        for (column, row) in (0..rows).flat_map(|row| (0..columns).map(move |column| (column, row)))
+        {
+            let piece = Some(Piece { column, row });
+            let part = worker.render(RenderJob { piece, ..job(3.0) }).unwrap();
+            let across = num::index(column.saturating_mul(PIECE.0));
+            let lines = part.pixels.chunks(num::index(part.width).saturating_mul(4));
+            for (line, pixels) in lines.enumerate() {
+                let down = num::index(row.saturating_mul(PIECE.1)).saturating_add(line);
+                let start = down
+                    .saturating_mul(width)
+                    .saturating_add(across)
+                    .saturating_mul(4);
+                if let Some(into) = joined.get_mut(start..start.saturating_add(pixels.len())) {
+                    into.copy_from_slice(pixels);
+                }
+            }
+        }
+        assert!(
+            joined == whole.pixels,
+            "the pieces side by side are the page drawn whole"
+        );
+        let piece = Some(Piece {
+            column: columns,
+            row: 0,
+        });
+        let beyond = worker.render(RenderJob { piece, ..job(3.0) }).unwrap();
+        assert_eq!(
+            (beyond.width, beyond.height),
+            (0, 0),
+            "a piece past the picture's edge has no pixels"
+        );
+    }
+
+    #[test]
+    fn a_piece_asked_for_before_the_view_moved_on_is_not_drawn() {
+        let file = Scratch::new("superseded", text_pdf());
+        let mut worker = worker(&file.0);
+        worker.moved_on.fetch_add(1, Ordering::Relaxed);
+        let piece = Some(Piece { column: 0, row: 0 });
+        let (reply, answer) = oneshot::channel();
+        worker.answer(Request::Render(RenderJob { piece, ..job(1.5) }, 0, reply));
+        let answered = iced::futures::executor::block_on(answer).unwrap();
+        assert_eq!(
+            answered.map(|bitmap| bitmap.width),
+            Err(Error::Superseded),
+            "the piece is answered as superseded"
+        );
+        assert_eq!(worker.recordings.len(), 0, "its page is not even recorded");
+        // Asked for since the view moved on, it is drawn; so is a whole
+        // page, whenever it was asked for.
+        for (job, asked) in [(RenderJob { piece, ..job(1.5) }, 1), (job(1.5), 0)] {
+            let (reply, answer) = oneshot::channel();
+            worker.answer(Request::Render(job, asked, reply));
+            let drawn = iced::futures::executor::block_on(answer).unwrap().unwrap();
+            assert!(drawn.width > 0, "the picture is drawn");
+        }
     }
 
     #[test]
@@ -4193,6 +4395,7 @@ mod tests {
                     rotation,
                     clip: None,
                     palette: None,
+                    piece: None,
                 },
                 LONGEST_SIDE,
             )

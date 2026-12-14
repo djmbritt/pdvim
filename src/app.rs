@@ -1,7 +1,8 @@
 //! The window: what is drawn, and what happens on each key press.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 use iced::widget::canvas::{self, Canvas};
 use iced::widget::{Column, Row, column, container, image, row, stack, text};
@@ -11,7 +12,7 @@ use iced::{
 };
 
 use crate::backend::{
-    self, Annotation, Backend, Hit, Link, Marking, Markup, MarkupKind, Opened, RenderJob,
+    self, Annotation, Backend, Hit, Link, Marking, Markup, MarkupKind, Opened, Piece, RenderJob,
 };
 use crate::bindings::{self, Keymaps};
 use crate::command::{Command, Recolor, Setting};
@@ -104,10 +105,17 @@ const LIST_WIDTH: f32 = 720.0;
 /// How far one notch of a mouse wheel scrolls, in scroll steps.
 const WHEEL_STEPS: f32 = 3.0;
 
-/// How many pages beyond the visible ones are rendered ahead of need.
-const RENDER_AHEAD: u32 = 1;
-/// How many pages beyond the visible ones are kept once rendered.
-const KEEP_AROUND: u32 = 2;
+/// How far beyond the window, in window heights up and down and in window
+/// widths left and right, the pieces of the pages are rendered ahead of
+/// need.
+const RENDER_AHEAD: (f32, f32) = (0.25, 1.0);
+/// How far beyond the window, the same way, pieces are kept once rendered.
+const KEEP_AROUND: (f32, f32) = (0.5, 1.5);
+/// How long the picture a page had before stays under the one wanted now
+/// once that one covers it: the graphics card takes a moment to be given
+/// each new piece, and until it has it, the piece does not show.
+const STALE_FOR: Duration = Duration::from_millis(250);
+
 
 /// Something that happened, for [`App::update`] to act on.
 #[derive(Debug, Clone)]
@@ -135,7 +143,17 @@ pub enum Message {
     Opened(u64, PathBuf, Result<Opened, backend::Error>),
     /// A page of the document with this number finished rendering, or
     /// failed to.
-    Rendered(u64, u32, RenderKey, Result<image::Handle, backend::Error>),
+    /// A piece of a page's picture came back, for the document, of the
+    /// page and piece, as rendered for the key, asked for when the view had
+    /// moved on that many times: the piece, or nothing where the picture
+    /// has no such piece.
+    Rendered(
+        u64,
+        PieceId,
+        RenderKey,
+        u64,
+        Result<Option<image::Handle>, backend::Error>,
+    ),
     /// A page of the document with this number was rendered small, for
     /// the overview, this way, or could not be.
     RenderedSmall(u64, u32, RenderKey, Result<image::Handle, backend::Error>),
@@ -216,6 +234,28 @@ pub struct RenderKey {
     edition: u32,
 }
 
+/// A piece of the picture of a page, counted from 0.
+type PieceId = (u32, Piece);
+
+/// The picture of a page as rendered for one key, in the pieces drawn so
+/// far.
+struct Sheet {
+    key: RenderKey,
+    /// How wide and tall the whole picture is, in pixels.
+    size: (u32, u32),
+    pieces: BTreeMap<(u32, u32), image::Handle>,
+}
+
+/// The pictures of a page: the one wanted now and, until that one covers
+/// what the window shows of the page, the one wanted before, to show
+/// meanwhile.
+struct Picture {
+    fresh: Sheet,
+    stale: Option<Sheet>,
+    /// Since when the one wanted now has covered the one wanted before.
+    covered: Option<Instant>,
+}
+
 /// A search that was asked for.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Search {
@@ -293,17 +333,22 @@ struct Document {
     marking: Option<Annotation>,
     /// The changes undone, the last undone last, to redo.
     redo: Vec<Edit>,
-    /// The rendered pages, and what each was rendered for.
-    pages: HashMap<u32, (image::Handle, RenderKey)>,
-    /// What each page being rendered right now is rendered for.
-    rendering: HashMap<u32, RenderKey>,
+    /// The pictures of the pages in and around the window.
+    pages: HashMap<u32, Picture>,
+    /// What each piece being rendered right now is rendered for, and how
+    /// many times the view had moved on when it was asked for.
+    rendering: HashMap<PieceId, (RenderKey, u64)>,
+    /// How many times the view has moved on from the pieces asked for:
+    /// see [`Backend::supersede`].
+    moved_on: u64,
     /// The pages rendered small, for the overview, and how; and those
     /// being rendered small, and how.
     small: HashMap<u32, (image::Handle, RenderKey)>,
     rendering_small: HashMap<u32, RenderKey>,
-    /// What each page that failed to render was rendered for, so the same
-    /// render is not tried again and again.
-    failed: HashMap<u32, RenderKey>,
+    /// What each piece that failed to render, or that its picture turned
+    /// out not to have, was rendered for, so the same render is not tried
+    /// again and again.
+    failed: HashMap<PieceId, RenderKey>,
     results: Results,
     /// The table of contents, once read, or guessed for a document without
     /// one.
@@ -311,7 +356,7 @@ struct Document {
     /// The links on each page whose links have been asked for.
     links: HashMap<u32, Vec<Link>>,
     /// The pages whose links the mouse has asked for.
-    asked_links: std::collections::HashSet<u32>,
+    asked_links: HashSet<u32>,
     /// The pictures and figures on the pages looked at so far.
     figures: HashMap<u32, Vec<Rect>>,
     /// The fields of its forms, in reading order, once found.
@@ -323,7 +368,7 @@ struct Document {
     /// The lines of text on each page read so far.
     text: visual::Text,
     /// The pages whose text is being read right now.
-    reading: std::collections::HashSet<u32>,
+    reading: HashSet<u32>,
     /// The places big moves left from, to go back to.
     jumps: Jumps,
     /// How many changes the document had when it was last saved, counted
@@ -910,8 +955,8 @@ impl App {
             Message::RenderedSmall(id, page, key, result) => {
                 self.on_rendered_small(id, page, key, result)
             }
-            Message::Rendered(id, page, key, result) => {
-                self.on_rendered(id, page, key, result);
+            Message::Rendered(id, piece, key, asked, result) => {
+                self.on_rendered(id, piece, key, asked, result);
                 Task::none()
             }
             Message::TextFound(id, pages, result) => self.on_text(id, &pages, result),
@@ -2748,18 +2793,19 @@ impl App {
             redo: Vec::new(),
             pages: HashMap::new(),
             rendering: HashMap::new(),
+            moved_on: 0,
             small: HashMap::new(),
             rendering_small: HashMap::new(),
             failed: HashMap::new(),
             results: Results::default(),
             chapters: Contents::Unread,
             links: HashMap::new(),
-            asked_links: std::collections::HashSet::new(),
+            asked_links: HashSet::new(),
             figures: HashMap::new(),
             fields: None,
             last_field: None,
             text: HashMap::new(),
-            reading: std::collections::HashSet::new(),
+            reading: HashSet::new(),
             jumps: Jumps::default(),
             saved: Some(0),
             marks,
@@ -2857,27 +2903,50 @@ impl App {
     fn on_rendered(
         &mut self,
         id: u64,
-        page: u32,
+        (page, piece): PieceId,
         key: RenderKey,
-        result: Result<image::Handle, backend::Error>,
+        asked: u64,
+        result: Result<Option<image::Handle>, backend::Error>,
     ) {
         let Some(document) = document_by_id(&mut self.tabs, id) else {
             return;
         };
-        document.rendering.remove(&page);
+        // A piece asked for again since is still on its way.
+        if document
+            .rendering
+            .get(&(page, piece))
+            .is_some_and(|(_, at)| *at == asked)
+        {
+            document.rendering.remove(&(page, piece));
+        }
         match result {
-            Ok(handle) => {
-                document.pages.insert(page, (handle, key));
+            Ok(Some(handle)) => {
+                if let Some(picture) = document.pages.get_mut(&page)
+                    && picture.fresh.key == key
+                {
+                    picture
+                        .fresh
+                        .pieces
+                        .insert((piece.column, piece.row), handle);
+                }
             }
+            Ok(None) => {
+                document.failed.insert((page, piece), key);
+            }
+            // Not drawn, as the view had moved on: asked for again if it
+            // is wanted still.
+            Err(backend::Error::Superseded) => {}
             Err(error) => {
-                document.failed.insert(page, key);
+                document.failed.insert((page, piece), key);
                 self.notice = Notice::Error(error.to_string());
             }
         }
     }
 
-    /// Asks for every page that is in view, or about to be, and is not yet
-    /// rendered the way it is wanted now. Pages far from view are dropped.
+    /// Asks for every piece of the pages' pictures that is in the window,
+    /// or about to be, and is not yet rendered the way it is wanted now.
+    /// Pieces far from the window are dropped, and those asked for that the
+    /// view has since left are not drawn.
     fn render_missing(&mut self) -> Task<Message> {
         let palette = self.palette();
         let scale_factor = self.scale_factor;
@@ -2888,65 +2957,44 @@ impl App {
         if self.area.width < 1.0 || self.area.height < 1.0 {
             return Task::none();
         }
-        // Each page is rendered at the zoom, and larger again when its
-        // margins are trimmed and it is enlarged to the width of the widest.
-        let scale = document.reader.zoom() * scale_factor;
-        let job = RenderJob {
-            page: 0,
-            scale,
-            rotation: document.reader.rotation(),
-            clip: None,
-            palette: document.recolor.then_some(palette),
-        };
-        let trimmed = document.reader.crop(0).is_some();
-        let wanted = |page: u32| RenderKey {
-            scale: (scale * document.reader.stretch(page)).to_bits(),
-            rotation: job.rotation,
-            palette: job.palette,
-            trimmed,
-            edition: document.edition,
-        };
+        let Pieces {
+            shown,
+            ahead,
+            kept,
+            jobs,
+        } = pieces_wanted(document, scale_factor, palette);
+        drop_unwanted(document, &shown, &kept, &jobs);
 
-        let visible = document.reader.visible_pages();
-        let kept =
-            visible.start.saturating_sub(KEEP_AROUND)..visible.end.saturating_add(KEEP_AROUND);
-        document.pages.retain(|page, _| kept.contains(page));
-        document.failed.retain(|page, _| kept.contains(page));
-
-        let last = document.reader.page_count();
-        let ahead = visible.start.saturating_sub(RENDER_AHEAD)
-            ..visible.end.saturating_add(RENDER_AHEAD).min(last);
-        // The pages in view go first, then their neighbours.
-        let order = visible
-            .clone()
-            .chain(ahead.filter(|page| !visible.contains(page)));
+        // The pieces in the window go first, then those around it.
+        let asked = document.moved_on;
         let mut tasks = Vec::new();
-        for page in order {
-            let wanted = wanted(page);
-            let current = document
-                .pages
-                .get(&page)
-                .is_some_and(|(_, key)| *key == wanted);
-            let failed = document.failed.get(&page) == Some(&wanted);
-            // One render at a time for each page: a newer one is asked for
-            // when the one under way comes back.
-            if current || failed || document.rendering.contains_key(&page) {
+        for (page, piece) in shown.into_iter().chain(ahead) {
+            let Some(&(job, key)) = jobs.get(&page) else {
+                continue;
+            };
+            let drawn = document.pages.get(&page).is_some_and(|picture| {
+                picture
+                    .fresh
+                    .pieces
+                    .contains_key(&(piece.column, piece.row))
+            });
+            let failed = document.failed.get(&(page, piece)) == Some(&key);
+            // One render at a time for each piece.
+            if drawn || failed || document.rendering.contains_key(&(page, piece)) {
                 continue;
             }
-            document.rendering.insert(page, wanted);
-            let clip = document.reader.crop(page);
-            let scale = f32::from_bits(wanted.scale);
+            document.rendering.insert((page, piece), (key, asked));
             let render = document.backend.render(RenderJob {
-                page,
-                scale,
-                clip,
+                piece: Some(piece),
                 ..job
             });
             tasks.push(Task::perform(render, move |result| {
                 let handle = result.map(|bitmap| {
-                    image::Handle::from_rgba(bitmap.width, bitmap.height, bitmap.pixels)
+                    (bitmap.width > 0 && bitmap.height > 0).then(|| {
+                        image::Handle::from_rgba(bitmap.width, bitmap.height, bitmap.pixels)
+                    })
                 });
-                Message::Rendered(id, page, wanted, handle)
+                Message::Rendered(id, (page, piece), key, asked, handle)
             }));
         }
         Task::batch(tasks)
@@ -4247,11 +4295,14 @@ impl canvas::Program<Message> for Pages<'_> {
             // distorted, so the blank sheet stays until the new one is in.
             let rotation = document.reader.rotation();
             let trimmed = document.reader.crop(page).is_some();
-            if let Some((handle, key)) = document.pages.get(&page)
-                && key.rotation == rotation
-                && key.trimmed == trimmed
-            {
-                frame.draw_image(area, canvas::Image::new(handle.clone()).snap(true));
+            if let Some(picture) = document.pages.get(&page) {
+                // The picture wanted before, then the one wanted now over it.
+                let fits = |sheet: &&Sheet| {
+                    sheet.key.rotation == rotation && sheet.key.trimmed == trimmed
+                };
+                for sheet in picture.stale.iter().chain([&picture.fresh]).filter(fits) {
+                    draw_sheet(&mut frame, sheet, area, bounds, app.scale_factor);
+                }
             }
             // Just outside the page: images are drawn over shapes in the
             // same layer, so a line on the page itself would not show.
@@ -4266,6 +4317,276 @@ impl canvas::Program<Message> for Pages<'_> {
             }
         }
         vec![frame.into_geometry()]
+    }
+}
+
+/// The pieces of the pages' pictures that the window calls for.
+struct Pieces {
+    /// Those in the window.
+    shown: Vec<PieceId>,
+    /// Those to have ready around it.
+    ahead: Vec<PieceId>,
+    /// Those worth keeping once rendered.
+    kept: HashSet<PieceId>,
+    /// How the picture of each page in or around the window is wanted: the
+    /// job for the whole of it, and its key.
+    jobs: HashMap<u32, (RenderJob, RenderKey)>,
+}
+
+/// Works out the pieces the window calls for, and starts a picture afresh
+/// for each page whose picture is wanted another way than it was.
+fn pieces_wanted(document: &mut Document, scale_factor: f32, palette: Palette) -> Pieces {
+    // Each page is rendered at the zoom, and larger again when its
+    // margins are trimmed and it is enlarged to the width of the widest.
+    let scale = document.reader.zoom() * scale_factor;
+    let rotation = document.reader.rotation();
+    let palette = document.recolor.then_some(palette);
+    let trimmed = document.reader.crop(0).is_some();
+    let window = document.reader.window();
+
+    // The pieces in the window, those to have ready around it, and
+    // those worth keeping, with what each page's picture is wanted as.
+    let mut shown = Vec::new();
+    let mut ahead = Vec::new();
+    let mut kept = HashSet::new();
+    let mut jobs = HashMap::new();
+    for (page, area, scrolled) in document.reader.pages_around() {
+        let Some(size) = document.reader.page_size(page) else {
+            continue;
+        };
+        let job = RenderJob {
+            page,
+            scale: scale * document.reader.stretch(page),
+            rotation,
+            clip: document.reader.crop(page),
+            palette,
+            piece: None,
+        };
+        let key = RenderKey {
+            scale: job.scale.to_bits(),
+            rotation,
+            palette,
+            trimmed,
+            edition: document.edition,
+        };
+        let picture = backend::picture_size(size, &job);
+        jobs.insert(page, (job, key));
+        match document.pages.get_mut(&page) {
+            Some(held) if held.fresh.key == key => {}
+            Some(held) => {
+                let old = std::mem::replace(&mut held.fresh, Sheet::new(key, picture));
+                // The last picture that had anything to show stays.
+                if !old.pieces.is_empty() {
+                    held.stale = Some(old);
+                }
+                held.covered = None;
+            }
+            None => {
+                document.pages.insert(
+                    page,
+                    Picture {
+                        fresh: Sheet::new(key, picture),
+                        stale: None,
+                        covered: None,
+                    },
+                );
+            }
+        }
+        // A page turned to shows as much as the window holds, no more.
+        let reach = |(across, down): (f32, f32)| {
+            if scrolled {
+                (across * window.0, down * window.1)
+            } else {
+                (0.0, 0.0)
+            }
+        };
+        let seen = pieces_within(area, picture, window, (0.0, 0.0));
+        let near = pieces_within(area, picture, window, reach(RENDER_AHEAD));
+        kept.extend(
+            pieces_within(area, picture, window, reach(KEEP_AROUND))
+                .into_iter()
+                .map(|piece| (page, piece)),
+        );
+        ahead.extend(
+            near.into_iter()
+                .filter(|piece| !scrolled || !seen.contains(piece))
+                .map(|piece| (page, piece)),
+        );
+        if scrolled {
+            shown.extend(seen.into_iter().map(|piece| (page, piece)));
+        }
+    }
+    Pieces {
+        shown,
+        ahead,
+        kept,
+        jobs,
+    }
+}
+
+/// Drops the pieces far from the window, the pictures wanted before that
+/// have done their work, and the pieces on their way that are no longer
+/// wanted.
+fn drop_unwanted(
+    document: &mut Document,
+    shown: &[PieceId],
+    kept: &HashSet<PieceId>,
+    jobs: &HashMap<u32, (RenderJob, RenderKey)>,
+) {
+    let failed = &document.failed;
+    let now = Instant::now();
+    document.pages.retain(|page, picture| {
+        let Some((_, key)) = jobs.get(page) else {
+            return false;
+        };
+        picture
+            .fresh
+            .pieces
+            .retain(|&(column, row), _| kept.contains(&(*page, Piece { column, row })));
+        // The picture wanted before has done its work once the one
+        // wanted now covers what the window shows of the page.
+        let covered = shown
+            .iter()
+            .filter(|(of, _)| of == page)
+            .all(|id @ (_, piece)| {
+                picture.fresh.pieces.contains_key(&(piece.column, piece.row))
+                    || failed.get(id) == Some(key)
+            });
+        if picture.stale.is_none() || !covered {
+            picture.covered = None;
+        } else if picture
+            .covered
+            .get_or_insert(now)
+            .checked_add(STALE_FOR)
+            .is_some_and(|until| until <= now)
+        {
+            picture.stale = None;
+            picture.covered = None;
+        }
+        true
+    });
+    document.failed.retain(|id, _| kept.contains(id));
+
+    // Pieces on their way that are no longer wanted, as after a zoom
+    // or a jump, would hold up those that are.
+    let wanted_still = |id: &PieceId, key: &RenderKey| {
+        kept.contains(id) && jobs.get(&id.0).is_some_and(|(_, wanted)| wanted == key)
+    };
+    if document
+        .rendering
+        .iter()
+        .any(|(id, (key, _))| !wanted_still(id, key))
+    {
+        document.backend.supersede();
+        document.moved_on = document.moved_on.saturating_add(1);
+        document.rendering.clear();
+    }
+}
+
+impl Sheet {
+    /// A picture of that size in pixels, none of it drawn yet.
+    const fn new(key: RenderKey, size: (u32, u32)) -> Self {
+        Self {
+            key,
+            size,
+            pieces: BTreeMap::new(),
+        }
+    }
+}
+
+/// The pieces of a page's picture, of that size in pixels, that reach into
+/// the window, or within that far beyond it left and right, and up and
+/// down, in screen pixels, given where the page is in the window: across
+/// each row of pieces, from the top row down.
+fn pieces_within(
+    page: Rect,
+    picture: (u32, u32),
+    window: (f32, f32),
+    reach: (f32, f32),
+) -> Vec<Piece> {
+    // The first and last pieces along one side that the window reaches.
+    let along = |from: f32, to: f32, pixels: u32, window: f32, reach: f32, piece: u32| {
+        let length = to - from;
+        if length <= 0.0 || pixels == 0 || piece == 0 {
+            return None;
+        }
+        // Screen pixels to the picture's.
+        let ratio = num::float(pixels) / length;
+        let first = ((-reach - from) * ratio).max(0.0);
+        let last = ((window + reach - from) * ratio).min(num::float(pixels));
+        if last <= first {
+            return None;
+        }
+        let most = pixels.saturating_sub(1).checked_div(piece).unwrap_or(0);
+        let index = |at: f32| num::round(at.floor()).checked_div(piece).unwrap_or(0).min(most);
+        // The piece that ends where the window begins is not reached.
+        Some(index(first)..=index((last - 0.5).max(first)))
+    };
+    let (Some(columns), Some(rows)) = (
+        along(page.left, page.right, picture.0, window.0, reach.0, backend::PIECE.0),
+        along(page.top, page.bottom, picture.1, window.1, reach.1, backend::PIECE.1),
+    ) else {
+        return Vec::new();
+    };
+    rows.flat_map(|row| columns.clone().map(move |column| Piece { column, row }))
+        .collect()
+}
+
+/// Draws the pieces of a page's picture that show, over where the page is
+/// in the canvas, each edge on a whole pixel of the screen, so that pieces
+/// meet without a gap or an overlap. A picture as large as the page shows
+/// is drawn pixel for pixel; one rendered for another zoom is stretched.
+fn draw_sheet(
+    frame: &mut canvas::Frame,
+    sheet: &Sheet,
+    area: Rectangle,
+    canvas: Rectangle,
+    scale_factor: f32,
+) {
+    let (wide, tall) = sheet.size;
+    if wide == 0 || tall == 0 || scale_factor <= 0.0 {
+        return;
+    }
+    // Screen pixels for each pixel of the picture: one, when the picture
+    // was rendered for this zoom, give or take the rounding of its size.
+    let each = |shown: f32, pixels: u32| {
+        let pixels = num::float(pixels);
+        if shown.mul_add(scale_factor, -pixels).abs() <= 1.0 {
+            1.0
+        } else {
+            shown * scale_factor / pixels
+        }
+    };
+    let (across, down) = (each(area.width, wide), each(area.height, tall));
+    let left = ((canvas.x + area.x) * scale_factor).round();
+    let top = ((canvas.y + area.y) * scale_factor).round();
+    // Where in the canvas a pixel of the picture starts, along each side.
+    let x = |pixel: u32| {
+        (left + (num::float(pixel.min(wide)) * across).round()) / scale_factor - canvas.x
+    };
+    let y = |pixel: u32| {
+        (top + (num::float(pixel.min(tall)) * down).round()) / scale_factor - canvas.y
+    };
+    for (&(column, row), handle) in &sheet.pieces {
+        let from = (
+            column.saturating_mul(backend::PIECE.0),
+            row.saturating_mul(backend::PIECE.1),
+        );
+        let to = (
+            from.0.saturating_add(backend::PIECE.0),
+            from.1.saturating_add(backend::PIECE.1),
+        );
+        let piece = Rectangle::new(
+            Point::new(x(from.0), y(from.1)),
+            Size::new(x(to.0) - x(from.0), y(to.1) - y(from.1)),
+        );
+        let shows = piece.x < canvas.width
+            && piece.y < canvas.height
+            && piece.x + piece.width > 0.0
+            && piece.y + piece.height > 0.0;
+        if shows && piece.width > 0.0 && piece.height > 0.0 {
+            frame.draw_image(piece, canvas::Image::new(handle.clone()).snap(true));
+        }
     }
 }
 
@@ -4731,6 +5052,47 @@ fn shows_in(area: Rect, width: f32, height: f32) -> bool {
 mod tests {
     use super::*;
     use crate::backend::{TextChar, TextLine};
+
+    #[test]
+    fn only_the_pieces_the_window_reaches_are_wanted() {
+        // A picture of 3000 by 5000 pixels shown pixel for pixel, in a
+        // window of 1000 by 800 that has scrolled 100 across it and 1100
+        // down it.
+        let page = Rect {
+            left: -100.0,
+            top: -1100.0,
+            right: 2900.0,
+            bottom: 3900.0,
+        };
+        let piece = |column, row| Piece { column, row };
+        assert_eq!(
+            pieces_within(page, (3000, 5000), (1000.0, 800.0), (0.0, 0.0)),
+            vec![piece(0, 1), piece(1, 1)],
+            "the pieces in the window, across the row"
+        );
+        assert_eq!(
+            pieces_within(page, (3000, 5000), (1000.0, 800.0), (0.0, 800.0)),
+            vec![
+                piece(0, 0),
+                piece(1, 0),
+                piece(0, 1),
+                piece(1, 1),
+                piece(0, 2),
+                piece(1, 2)
+            ],
+            "and a window's height further up and down"
+        );
+        let below = Rect {
+            top: 900.0,
+            bottom: 5900.0,
+            ..page
+        };
+        assert_eq!(
+            pieces_within(below, (3000, 5000), (1000.0, 800.0), (0.0, 0.0)),
+            Vec::new(),
+            "none of a page below the window"
+        );
+    }
 
     #[test]
     fn an_area_shows_in_the_window_unless_it_only_touches_an_edge() {

@@ -146,6 +146,7 @@ impl Page {
             rotation: Rotation::None,
             clip: None,
             palette: recolour.then(Palette::default),
+            piece: None,
         };
         backend::render(&self.recording, job, 16_384.0).map_or(0, |bitmap| bitmap.pixels.len())
     }

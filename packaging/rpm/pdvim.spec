@@ -18,7 +18,7 @@
 %endif
 
 Name:           pdvim
-Version:        0.2.29
+Version:        0.2.30
 Release:        1%{?dist}
 Summary:        A minimal, keyboard-driven PDF reader
 

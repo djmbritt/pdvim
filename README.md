@@ -23,6 +23,7 @@ git worktree add ../pdvim-experiments experiments
 | --- | --- | --- |
 | Rune port, with its first reports | `exp/rune-port` | `eee8625` (code: `c14e670`) |
 | GPUI port, with its first reports | `exp/gpui-port` | `5edd595` (code: `240e738`) |
+| Pages drawn in pieces (012) | `exp/012` | `d7bef79` |
 
 | # | Report | Question |
 | --- | --- | --- |
@@ -37,6 +38,7 @@ git worktree add ../pdvim-experiments experiments
 | 009 | [PDF libraries in Rust, C and C++](009-pdf-libraries.md) | Is there a library pdvim should use instead of MuPDF, or beside it? |
 | 010 | [iced, Rune and GPUI on an RTX 4090](010-on-a-4090.md) | What do the three toolkits do on a discrete NVIDIA card, and does their order hold? |
 | 011 | [A big fuzz and mutation run on Nosana](011-fuzzing-and-mutants-on-nosana.md) | How well do the tests catch changes to the code, over every mutant, and what does hours of fuzzing find? |
+| 012 | [Drawing pages in pieces](012-pages-in-pieces.md) | Is there a tenfold gain left, and where? Pages drawn in pieces, only where the window is. |
 
 ## Measuring again
 

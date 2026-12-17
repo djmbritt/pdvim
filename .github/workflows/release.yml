@@ -23,6 +23,8 @@ jobs:
   build:
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.os }}
+    # A build takes minutes; fail a stuck one long before GitHub's six hours.
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -59,9 +61,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libclang-dev libfontconfig1-dev pkg-config
-      - name: Install packaging tools (macOS)
-        if: runner.os == 'macOS'
-        run: brew install librsvg
       - name: Point bindgen at LLVM (Windows)
         if: runner.os == 'Windows'
         run: echo "LIBCLANG_PATH=C:\\Program Files\\LLVM\\bin" >> "$GITHUB_ENV"

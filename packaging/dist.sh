@@ -45,20 +45,29 @@ case "$target" in
     rm -rf "$work/dmg"
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
     cp "$build/pdvim" "$app/Contents/MacOS/pdvim"
-    if command -v rsvg-convert >/dev/null && command -v iconutil >/dev/null; then
-        iconset="$work/pdvim.iconset"
-        rm -rf "$iconset"
+    # The icon is drawn with rsvg-convert where it is installed, and
+    # otherwise with Quick Look, which every Mac has: Homebrew builds
+    # librsvg from source on Intel Macs, which takes hours.
+    iconset="$work/pdvim.iconset"
+    big="$work/pdvim-1024.png"
+    rm -rf "$iconset" "$big" "$work/ql"
+    if command -v rsvg-convert >/dev/null; then
+        rsvg-convert -w 1024 -h 1024 packaging/pdvim.svg -o "$big"
+    elif command -v qlmanage >/dev/null; then
+        mkdir -p "$work/ql"
+        qlmanage -t -s 1024 -o "$work/ql" packaging/pdvim.svg >/dev/null 2>&1 \
+            && mv "$work/ql/pdvim.svg.png" "$big"
+    fi
+    if [ -f "$big" ] && command -v iconutil >/dev/null && command -v sips >/dev/null; then
         mkdir -p "$iconset"
         for size in 16 32 128 256 512; do
             double=$((size * 2))
-            rsvg-convert -w "$size" -h "$size" packaging/pdvim.svg \
-                -o "$iconset/icon_${size}x${size}.png"
-            rsvg-convert -w "$double" -h "$double" packaging/pdvim.svg \
-                -o "$iconset/icon_${size}x${size}@2x.png"
+            sips -z "$size" "$size" "$big" --out "$iconset/icon_${size}x${size}.png" >/dev/null
+            sips -z "$double" "$double" "$big" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
         done
         iconutil -c icns "$iconset" -o "$app/Contents/Resources/pdvim.icns"
     else
-        echo "dist.sh: rsvg-convert or iconutil missing; the app has no icon" >&2
+        echo "dist.sh: could not draw the icon; the app has none" >&2
     fi
     cat >"$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
